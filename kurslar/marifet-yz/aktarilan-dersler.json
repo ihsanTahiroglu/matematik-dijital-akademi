@@ -1,0 +1,122 @@
+[
+  {
+    "id": "01-politika-belgesi-ve-eylem-plani",
+    "dosya": "dersler/01-politika-belgesi-ve-eylem-plani.md",
+    "baslik": "Politika Belgesi ve Eylem Planı",
+    "modul": "M1"
+  },
+  {
+    "id": "02-politika-belgesinden-okul-eylem-planina",
+    "dosya": "dersler/02-politika-belgesinden-okul-eylem-planina.md",
+    "baslik": "Politika belgesinden okul eylem planına",
+    "modul": "M1"
+  },
+  {
+    "id": "03-yz-okuryazarligi-ve-arac-secimi",
+    "dosya": "dersler/03-yz-okuryazarligi-ve-arac-secimi.md",
+    "baslik": "YZ okuryazarlığı ve araç seçimi",
+    "modul": "M2"
+  },
+  {
+    "id": "04-prompt-muhendisligi",
+    "dosya": "dersler/04-prompt-muhendisligi.md",
+    "baslik": "Prompt mühendisliği",
+    "modul": "M2"
+  },
+  {
+    "id": "05-gorsel-uretimi-afis-infografik-kavram-ka",
+    "dosya": "dersler/05-gorsel-uretimi-afis-infografik-kavram-ka.md",
+    "baslik": "Görsel üretimi: afiş, infografik, kavram kartı",
+    "modul": "M3"
+  },
+  {
+    "id": "06-video-animasyon-ses-ve-portfolyo",
+    "dosya": "dersler/06-video-animasyon-ses-ve-portfolyo.md",
+    "baslik": "Video, animasyon, ses ve portfolyo",
+    "modul": "M3"
+  },
+  {
+    "id": "07-ml-ye-temel-giris-ve-html-ders-sayfasi",
+    "dosya": "dersler/07-ml-ye-temel-giris-ve-html-ders-sayfasi.md",
+    "baslik": "ML’ye temel giriş ve HTML ders sayfası",
+    "modul": "M4"
+  },
+  {
+    "id": "08-teachable-machine-model-egitimi",
+    "dosya": "dersler/08-teachable-machine-model-egitimi.md",
+    "baslik": "Teachable Machine: model eğitimi",
+    "modul": "M4"
+  },
+  {
+    "id": "09-teachable-machine-test-ve-disa-aktarim",
+    "dosya": "dersler/09-teachable-machine-test-ve-disa-aktarim.md",
+    "baslik": "Teachable Machine: test ve dışa aktarım",
+    "modul": "M4"
+  },
+  {
+    "id": "10-spyder-projesi-1-kurulum-ve-el-tanima",
+    "dosya": "dersler/10-spyder-projesi-1-kurulum-ve-el-tanima.md",
+    "baslik": "Spyder projesi 1: kurulum ve el tanıma",
+    "modul": "M4"
+  },
+  {
+    "id": "11-spyder-projesi-2-yaya-gecidi-ve-paint-v2",
+    "dosya": "dersler/11-spyder-projesi-2-yaya-gecidi-ve-paint-v2.md",
+    "baslik": "Spyder projesi 2: yaya geçidi ve Paint V2",
+    "modul": "M4"
+  },
+  {
+    "id": "12-spyder-projesi-3-yuz-piyano-prova-kabini",
+    "dosya": "dersler/12-spyder-projesi-3-yuz-piyano-prova-kabini.md",
+    "baslik": "Spyder projesi 3: yüz, piyano, prova kabini",
+    "modul": "M4"
+  },
+  {
+    "id": "13-orange-ile-veri-gorsellestirme",
+    "dosya": "dersler/13-orange-ile-veri-gorsellestirme.md",
+    "baslik": "Orange ile veri görselleştirme",
+    "modul": "M4"
+  },
+  {
+    "id": "14-orange-ile-karar-agaci",
+    "dosya": "dersler/14-orange-ile-karar-agaci.md",
+    "baslik": "Orange ile karar ağacı",
+    "modul": "M4"
+  },
+  {
+    "id": "15-yapay-sinir-aglarinin-temel-yapisi",
+    "dosya": "dersler/15-yapay-sinir-aglarinin-temel-yapisi.md",
+    "baslik": "Yapay sinir ağlarının temel yapısı",
+    "modul": "M5"
+  },
+  {
+    "id": "16-derin-ogrenme-ve-stem-cozum-ornekleri",
+    "dosya": "dersler/16-derin-ogrenme-ve-stem-cozum-ornekleri.md",
+    "baslik": "Derin öğrenme ve STEM çözüm örnekleri",
+    "modul": "M5"
+  },
+  {
+    "id": "17-ajan-sohbet-botu-ve-otomasyon-ayrimi",
+    "dosya": "dersler/17-ajan-sohbet-botu-ve-otomasyon-ayrimi.md",
+    "baslik": "Ajan, sohbet botu ve otomasyon ayrımı",
+    "modul": "M6"
+  },
+  {
+    "id": "18-gorev-tanimlama-arac-kullanimi-insan-ona",
+    "dosya": "dersler/18-gorev-tanimlama-arac-kullanimi-insan-ona.md",
+    "baslik": "Görev tanımlama, araç kullanımı, insan onayı",
+    "modul": "M6"
+  },
+  {
+    "id": "19-basit-ajan-uygulamasi",
+    "dosya": "dersler/19-basit-ajan-uygulamasi.md",
+    "baslik": "Basit ajan uygulaması",
+    "modul": "M6"
+  },
+  {
+    "id": "20-cikti-dogrulama-ve-test",
+    "dosya": "dersler/20-cikti-dogrulama-ve-test.md",
+    "baslik": "Çıktı doğrulama ve test",
+    "modul": "M6"
+  }
+]

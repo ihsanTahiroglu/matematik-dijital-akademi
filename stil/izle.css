@@ -1,0 +1,26 @@
+/* Yönetici izleme ekranı: solda canlı slayt (16:9), sağda ders durumu. */
+body.izle { margin: 0; min-height: 100vh; background: #0B0618; color: #F4F1FF; display: flex; flex-direction: column; }
+.izle-ust { display: flex; align-items: center; gap: 14px; padding: 12px 24px; border-bottom: 3px solid transparent; border-image: var(--dort-renk) 1; }
+.izle-baslik { flex: 1; display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.izle-baslik small { color: #B7ADD6; }
+.izle-baslik b { font-size: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.izle-govde { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; padding: 20px 24px; }
+.izle-ekran { min-width: 0; }
+.izle-sahne { position: relative; width: 100%; aspect-ratio: 16 / 9; height: auto; overflow: hidden; border-radius: 14px; background: #000; box-shadow: 0 0 0 1px rgba(196, 181, 253, .2), 0 20px 60px rgba(124, 58, 237, .25); }
+.izle-sahne .tuval { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.izle-yan { background: #1A1036; border-radius: 14px; padding: 20px; align-self: start; }
+.izle-bilgi { margin: 0 0 20px; display: grid; gap: 10px; }
+.izle-bilgi div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid rgba(196, 181, 253, .14); padding-bottom: 8px; }
+.izle-bilgi dt { color: #B7ADD6; }
+.izle-bilgi dd { margin: 0; font-weight: 700; text-align: right; }
+.izle-bilgi dd.canli::before { content: '● '; color: #22C55E; }
+.izle-bilgi dd.geride { color: #F5C518; }
+.izle-yan h2 { font-size: 15px; letter-spacing: .1em; text-transform: uppercase; color: #C4B5FD; margin: 0 0 10px; }
+.asama-listesi { margin: 0 0 16px; padding-left: 1.3em; }
+.asama-listesi li { padding: 4px 0; color: #B7ADD6; }
+.asama-listesi li small { display: block; opacity: .7; }
+.asama-listesi li.gecti { color: #8B80AE; text-decoration: line-through; }
+.asama-listesi li.simdi { color: #fff; font-weight: 700; }
+.asama-listesi li.simdi::marker { color: #A855F7; }
+.izle-not { font-size: 13px; color: #8B80AE; margin: 0; }
+@media (max-width: 900px) { .izle-govde { grid-template-columns: 1fr; } }

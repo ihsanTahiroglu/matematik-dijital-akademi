@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Lisans durumları: ücretsiz plan ve okul sosyal medyası sarı, kendi ses ve yüzünüz ile öğrenci sesi ve görüntüsü kırmızı" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title>Kullanmadan önce ışığa bakın</title>
+<!-- Simgeler: Lucide (ISC lisansı) -->
+<style>
+.nabiz{transform-box:fill-box;transform-origin:center;animation:nabiz 2.2s ease-in-out infinite}
+@keyframes nabiz{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.akan{stroke-dasharray:8 8;animation:akan 1s linear infinite}
+@keyframes akan{to{stroke-dashoffset:-16}}
+.yuzer{animation:yuzer 3s ease-in-out infinite}
+@keyframes yuzer{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.don{transform-box:fill-box;transform-origin:center;animation:don 10s linear infinite}
+@keyframes don{to{transform:rotate(360deg)}}
+.yanip{animation:yanip 1.6s ease-in-out infinite}
+@keyframes yanip{0%,100%{opacity:1}50%{opacity:.3}}
+.a0{animation:ka0 10s linear infinite}@keyframes ka0{0%{opacity:1}23.8%{opacity:1}25%{opacity:0}100%{opacity:0}}
+.a1{animation:ka1 10s linear infinite}@keyframes ka1{0%{opacity:0}25%{opacity:0}26.2%{opacity:1}48.8%{opacity:1}50%{opacity:0}100%{opacity:0}}
+.a2{animation:ka2 10s linear infinite}@keyframes ka2{0%{opacity:0}50%{opacity:0}51.2%{opacity:1}73.8%{opacity:1}75%{opacity:0}100%{opacity:0}}
+.a3{animation:ka3 10s linear infinite}@keyframes ka3{0%{opacity:0}75%{opacity:0}76.2%{opacity:1}98.8%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.gor{opacity:1!important}}
+</style>
+<rect width="800" height="520" rx="18" fill="#F7F9FC"/>
+<text x="30" y="50" font-size="26" font-weight="800" fill="#0E2551" text-anchor="start">Kullanmadan önce ışığa bakın</text><rect x="30" y="96" width="740" height="86" rx="16" fill="#FFFFFF" stroke="#C9D3E3" stroke-width="2"/><rect x="30" y="96" width="740" height="86" rx="16" fill="none" stroke="#E0A21E" stroke-width="4" opacity="0" class="a0"/><rect x="50" y="114" width="132" height="50" rx="25" fill="#2B3445"/><circle cx="76" cy="139" r="15" fill="#D64545" opacity="0.18"/><circle cx="116" cy="139" r="15" fill="#E0A21E" opacity="1" class="yanip"/><circle cx="156" cy="139" r="15" fill="#2E9E5B" opacity="0.18"/><text x="206" y="134" font-size="21" font-weight="800" fill="#0E2551" text-anchor="start">Ücretsiz plan</text><text x="206" y="160" font-size="17" fill="#5B6577" text-anchor="start">Çoğunlukla ticari olmayan kullanım; atıf gerekebilir</text><rect x="30" y="196" width="740" height="86" rx="16" fill="#FFFFFF" stroke="#C9D3E3" stroke-width="2"/><rect x="30" y="196" width="740" height="86" rx="16" fill="none" stroke="#E0A21E" stroke-width="4" opacity="0" class="a1"/><rect x="50" y="214" width="132" height="50" rx="25" fill="#2B3445"/><circle cx="76" cy="239" r="15" fill="#D64545" opacity="0.18"/><circle cx="116" cy="239" r="15" fill="#E0A21E" opacity="1" class="yanip"/><circle cx="156" cy="239" r="15" fill="#2E9E5B" opacity="0.18"/><text x="206" y="234" font-size="21" font-weight="800" fill="#0E2551" text-anchor="start">Okul sosyal medyası</text><text x="206" y="260" font-size="17" fill="#5B6577" text-anchor="start">Önce aracın güncel kullanım koşullarını okuyun</text><rect x="30" y="296" width="740" height="86" rx="16" fill="#FFFFFF" stroke="#C9D3E3" stroke-width="2"/><rect x="30" y="296" width="740" height="86" rx="16" fill="none" stroke="#D64545" stroke-width="4" opacity="0" class="a2"/><rect x="50" y="314" width="132" height="50" rx="25" fill="#2B3445"/><circle cx="76" cy="339" r="15" fill="#D64545" opacity="1" class="yanip"/><circle cx="116" cy="339" r="15" fill="#E0A21E" opacity="0.18"/><circle cx="156" cy="339" r="15" fill="#2E9E5B" opacity="0.18"/><text x="206" y="334" font-size="21" font-weight="800" fill="#0E2551" text-anchor="start">Kendi sesiniz ve yüzünüz</text><text x="206" y="360" font-size="17" fill="#5B6577" text-anchor="start">Biyometrik veri: klonlama yapmayın</text><rect x="30" y="396" width="740" height="86" rx="16" fill="#FFFFFF" stroke="#C9D3E3" stroke-width="2"/><rect x="30" y="396" width="740" height="86" rx="16" fill="none" stroke="#D64545" stroke-width="4" opacity="0" class="a3"/><rect x="50" y="414" width="132" height="50" rx="25" fill="#2B3445"/><circle cx="76" cy="439" r="15" fill="#D64545" opacity="1" class="yanip"/><circle cx="116" cy="439" r="15" fill="#E0A21E" opacity="0.18"/><circle cx="156" cy="439" r="15" fill="#2E9E5B" opacity="0.18"/><text x="206" y="434" font-size="21" font-weight="800" fill="#0E2551" text-anchor="start">Öğrenci sesi ve görüntüsü</text><text x="206" y="460" font-size="17" fill="#5B6577" text-anchor="start">Asla kullanılmaz</text>
+</svg>

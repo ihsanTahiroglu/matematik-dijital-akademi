@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Yapay zekânın kısa tarihi: 1950 Alan Turing, 1958–59 Cahit Arf, 1997 Deep Blue, 2012 derin öğrenme, 2022 üretken yapay zekâ" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title>Makineler düşünebilir mi? Kısa bir zaman çizelgesi</title>
+<style>
+.k{animation:gel 14s ease-out infinite both}
+.k2{animation-delay:.6s}.k3{animation-delay:1.2s}.k4{animation-delay:1.8s}.k5{animation-delay:2.4s}
+@keyframes gel{0%{opacity:0;transform:translateX(-10px)}5%,90%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}
+.cizgi{stroke-dasharray:330;animation:ciz 14s linear infinite}
+@keyframes ciz{0%{stroke-dashoffset:330}22%,92%{stroke-dashoffset:0}100%{stroke-dashoffset:330}}
+.nokta{animation:nk 14s linear infinite}
+@keyframes nk{0%,20%{transform:translateY(0)}24%{transform:translateY(82px)}40%{transform:translateY(82px)}44%{transform:translateY(164px)}58%{transform:translateY(164px)}62%{transform:translateY(246px)}76%{transform:translateY(246px)}80%,92%{transform:translateY(328px)}100%{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.k,.cizgi,.nokta{animation:none}}
+</style>
+<rect width="800" height="520" rx="18" fill="#F7F9FC"/>
+<text x="30" y="50" font-size="28" font-weight="800" fill="#0E2551">Makineler düşünebilir mi?</text>
+
+<line x1="175" y1="112" x2="175" y2="442" stroke="#C9D3E3" stroke-width="6" stroke-linecap="round"/>
+<line class="cizgi" x1="175" y1="112" x2="175" y2="442" stroke="#1E9BB0" stroke-width="6" stroke-linecap="round"/>
+
+<circle class="nokta" cx="175" cy="112" r="24" fill="none" stroke="#E08A1E" stroke-width="4"/>
+<g fill="#0E2551">
+<g class="k"><text x="145" y="121" font-size="26" font-weight="800" text-anchor="end">1950</text>
+<circle cx="175" cy="112" r="15" fill="#0E2551"/>
+<text x="205" y="112" font-size="23" font-weight="800">Alan Turing</text>
+<text x="205" y="139" font-size="19" fill="#5B6577">“Makineler düşünebilir mi?” diye sorar</text></g>
+
+<g class="k k2"><text x="145" y="203" font-size="26" font-weight="800" text-anchor="end">1958–59</text>
+<circle cx="175" cy="194" r="15" fill="#7A5BD6"/>
+<text x="205" y="194" font-size="23" font-weight="800">Cahit Arf</text>
+<text x="205" y="221" font-size="19" fill="#5B6577">Erzurum’da aynı soruyu konferansta tartışır</text></g>
+
+<g class="k k3"><text x="145" y="285" font-size="26" font-weight="800" text-anchor="end">1997</text>
+<circle cx="175" cy="276" r="15" fill="#E08A1E"/>
+<text x="205" y="276" font-size="23" font-weight="800">Deep Blue</text>
+<text x="205" y="303" font-size="19" fill="#5B6577">Dünya satranç şampiyonu Kasparov’u yener</text></g>
+
+<g class="k k4"><text x="145" y="367" font-size="26" font-weight="800" text-anchor="end">2012</text>
+<circle cx="175" cy="358" r="15" fill="#1E9BB0"/>
+<text x="205" y="358" font-size="23" font-weight="800">Derin öğrenme</text>
+<text x="205" y="385" font-size="19" fill="#5B6577">Görüntü tanımada büyük sıçrama yapar</text></g>
+
+<g class="k k5"><text x="145" y="449" font-size="26" font-weight="800" text-anchor="end">2022</text>
+<circle cx="175" cy="440" r="15" fill="#2E9E5B"/>
+<text x="205" y="440" font-size="23" font-weight="800">Üretken yapay zekâ</text>
+<text x="205" y="467" font-size="19" fill="#5B6577">Sohbet araçları herkesin kullanımına açılır</text></g>
+</g>
+<text x="770" y="505" font-size="12" fill="#5B6577" text-anchor="end">Kaynaklar: Turing, “Computing Machinery and Intelligence”, Mind (1950); Arf, “Makine düşünebilir mi ve nasıl düşünebilir?” (1959)</text>
+</svg>

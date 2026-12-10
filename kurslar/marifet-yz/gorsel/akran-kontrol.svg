@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Akran denetimi: dört soru" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title>Akran denetimi: dört soru</title>
+<!-- Simgeler: Lucide (ISC lisansı) -->
+<style>
+.nabiz{transform-box:fill-box;transform-origin:center;animation:nabiz 2.2s ease-in-out infinite}
+@keyframes nabiz{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.akan{stroke-dasharray:8 8;animation:akan 1s linear infinite}
+@keyframes akan{to{stroke-dashoffset:-16}}
+.yuzer{animation:yuzer 3s ease-in-out infinite}
+@keyframes yuzer{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.don{transform-box:fill-box;transform-origin:center;animation:don 10s linear infinite}
+@keyframes don{to{transform:rotate(360deg)}}
+.yanip{animation:yanip 1.6s ease-in-out infinite}
+@keyframes yanip{0%,100%{opacity:1}50%{opacity:.3}}
+.b0{animation:kb0 9.4s linear infinite}@keyframes kb0{0%{opacity:0}3%{opacity:0}5.5%{opacity:1}95%{opacity:1}98%{opacity:0}100%{opacity:0}}
+.b1{animation:kb1 9.4s linear infinite}@keyframes kb1{0%{opacity:0}20.4%{opacity:0}22.9%{opacity:1}95%{opacity:1}98%{opacity:0}100%{opacity:0}}
+.b2{animation:kb2 9.4s linear infinite}@keyframes kb2{0%{opacity:0}37.8%{opacity:0}40.3%{opacity:1}95%{opacity:1}98%{opacity:0}100%{opacity:0}}
+.b3{animation:kb3 9.4s linear infinite}@keyframes kb3{0%{opacity:0}55.2%{opacity:0}57.7%{opacity:1}95%{opacity:1}98%{opacity:0}100%{opacity:0}}
+.c4{animation:kc4 9.4s linear infinite}@keyframes kc4{0%{stroke-dashoffset:578.05}3%{stroke-dashoffset:578.05}90%{stroke-dashoffset:0}97%{stroke-dashoffset:0}100%{stroke-dashoffset:578.05}}
+.b5{animation:kb5 9.4s linear infinite}@keyframes kb5{0%{opacity:0}72.6%{opacity:0}75.1%{opacity:1}95%{opacity:1}98%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.gor{opacity:1!important}}
+</style>
+<rect width="800" height="520" rx="18" fill="#F7F9FC"/>
+<text x="30" y="50" font-size="26" font-weight="800" fill="#0E2551" text-anchor="start">Akran denetimi: dört soru</text><rect x="40" y="96" width="470" height="52" rx="12" fill="#FFFFFF" stroke="#C9D3E3" stroke-width="2"/><rect x="54" y="107" width="30" height="30" rx="7" fill="#fff" stroke="#C9D3E3" stroke-width="2.5"/><g class="b0 gor" opacity="0"><rect x="54" y="107" width="30" height="30" rx="7" fill="#2E9E5B"/><path d="M61,122 l6,6 l11,-12" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="100" y="128" font-size="17" fill="#0E2551" text-anchor="start">Uydurma bilgi var mı?</text><rect x="40" y="158" width="470" height="52" rx="12" fill="#FFFFFF" stroke="#C9D3E3" stroke-width="2"/><rect x="54" y="169" width="30" height="30" rx="7" fill="#fff" stroke="#C9D3E3" stroke-width="2.5"/><g class="b1 gor" opacity="0"><rect x="54" y="169" width="30" height="30" rx="7" fill="#2E9E5B"/><path d="M61,184 l6,6 l11,-12" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="100" y="190" font-size="17" fill="#0E2551" text-anchor="start">Sınıf seviyesine uygun mu?</text><rect x="40" y="220" width="470" height="52" rx="12" fill="#FFFFFF" stroke="#C9D3E3" stroke-width="2"/><rect x="54" y="231" width="30" height="30" rx="7" fill="#fff" stroke="#C9D3E3" stroke-width="2.5"/><g class="b2 gor" opacity="0"><rect x="54" y="231" width="30" height="30" rx="7" fill="#2E9E5B"/><path d="M61,246 l6,6 l11,-12" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="100" y="252" font-size="17" fill="#0E2551" text-anchor="start">Telifli içerik var mı?</text><rect x="40" y="282" width="470" height="52" rx="12" fill="#FFFFFF" stroke="#C9D3E3" stroke-width="2"/><rect x="54" y="293" width="30" height="30" rx="7" fill="#fff" stroke="#C9D3E3" stroke-width="2.5"/><g class="b3 gor" opacity="0"><rect x="54" y="293" width="30" height="30" rx="7" fill="#2E9E5B"/><path d="M61,308 l6,6 l11,-12" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="100" y="314" font-size="17" fill="#0E2551" text-anchor="start">Kişisel veri sızmış mı?</text><circle cx="645" cy="246" r="92" fill="#fff" stroke="#C9D3E3" stroke-width="14"/><circle cx="645" cy="246" r="92" fill="none" stroke="#2E9E5B" stroke-width="14" stroke-linecap="round" stroke-dasharray="578.05" transform="rotate(-90 645 246)" class="c4"/><g transform="translate(619 208) scale(2.17)" fill="none" stroke="#0E2551" color="#0E2551" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="m9 14 2 2 4-4" /></g><text x="645" y="288" font-size="17" font-weight="800" fill="#0E2551" text-anchor="middle">4 soru</text><g class="b5 gor" opacity="0"><rect x="550" y="364" width="190" height="46" rx="23" fill="#2E9E5B"/><text x="645" y="394" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">Somut geri bildirim</text></g>
+</svg>

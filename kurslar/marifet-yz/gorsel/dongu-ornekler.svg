@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Dört döngü örneği: kodlama ajanı, ölçme sorusu, yazma geri bildirimi ve bilimsel keşif; her birinde adımlar ve durma koşulu" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title>Döngü örnekleri</title>
+<rect width="800" height="520" rx="18" fill="#F7F9FC"/>
+<text x="24" y="42" font-size="24" font-weight="800" fill="#0E2551">Döngü örnekleri</text>
+<g><rect x="20" y="64" width="370" height="212" rx="16" fill="#FFFFFF" stroke="#C9D3E3" stroke-width="2"/>
+<rect x="20" y="64" width="370" height="8" rx="4" fill="#1E9BB0"/>
+<text x="40" y="102" font-size="19" font-weight="800" fill="#0E2551">Kodlama ajanı</text>
+<circle cx="98" cy="172" r="46" fill="none" stroke="#1E9BB0" stroke-width="5" opacity=".35"/>
+<circle cx="98" cy="126" r="13" fill="#1E9BB0"/><text x="98" y="131" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+<circle cx="144" cy="172" r="13" fill="#1E9BB0"/><text x="144" y="177" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+<circle cx="98" cy="218" r="13" fill="#1E9BB0"/><text x="98" y="223" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+<circle cx="52" cy="172" r="13" fill="#1E9BB0"/><text x="52" y="177" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">4</text>
+<circle r="7" fill="#0E2551"><animateMotion dur="3s" repeatCount="indefinite" path="M98,126 A46,46 0 1,1 97.99,126"/></circle>
+<text x="170" y="134" font-size="15" fill="#0E2551"><tspan font-weight="800" fill="#1E9BB0">1</tspan>  Kodu yaz</text>
+<text x="170" y="160" font-size="15" fill="#0E2551"><tspan font-weight="800" fill="#1E9BB0">2</tspan>  Testleri çalıştır</text>
+<text x="170" y="186" font-size="15" fill="#0E2551"><tspan font-weight="800" fill="#1E9BB0">3</tspan>  Hata mesajını oku</text>
+<text x="170" y="212" font-size="15" fill="#0E2551"><tspan font-weight="800" fill="#1E9BB0">4</tspan>  Kodu düzelt</text>
+<rect x="36" y="240" width="338" height="26" rx="8" fill="#E3F4EA"/>
+<text x="205" y="258" font-size="14" font-weight="700" fill="#2E9E5B" text-anchor="middle">Dur: tüm testler geçince</text></g>
+<g><rect x="410" y="64" width="370" height="212" rx="16" fill="#FFFFFF" stroke="#C9D3E3" stroke-width="2"/>
+<rect x="410" y="64" width="370" height="8" rx="4" fill="#E08A1E"/>
+<text x="430" y="102" font-size="19" font-weight="800" fill="#0E2551">Ölçme sorusu</text>
+<circle cx="488" cy="172" r="46" fill="none" stroke="#E08A1E" stroke-width="5" opacity=".35"/>
+<circle cx="488" cy="126" r="13" fill="#E08A1E"/><text x="488" y="131" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+<circle cx="534" cy="172" r="13" fill="#E08A1E"/><text x="534" y="177" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+<circle cx="488" cy="218" r="13" fill="#E08A1E"/><text x="488" y="223" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+<circle cx="442" cy="172" r="13" fill="#E08A1E"/><text x="442" y="177" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">4</text>
+<circle r="7" fill="#0E2551"><animateMotion dur="3.6s" repeatCount="indefinite" path="M488,126 A46,46 0 1,1 487.99,126"/></circle>
+<text x="560" y="134" font-size="15" fill="#0E2551"><tspan font-weight="800" fill="#E08A1E">1</tspan>  Soruyu yaz</text>
+<text x="560" y="160" font-size="15" fill="#0E2551"><tspan font-weight="800" fill="#E08A1E">2</tspan>  YZ soruyu kendisi çözer</text>
+<text x="560" y="186" font-size="15" fill="#0E2551"><tspan font-weight="800" fill="#E08A1E">3</tspan>  Cevap anahtarıyla kıyasla</text>
+<text x="560" y="212" font-size="15" fill="#0E2551"><tspan font-weight="800" fill="#E08A1E">4</tspan>  Uyuşmazsa düzelt</text>
+<rect x="426" y="240" width="338" height="26" rx="8" fill="#E3F4EA"/>
+<text x="595" y="258" font-size="14" font-weight="700" fill="#2E9E5B" text-anchor="middle">Dur: cevaplar tutunca ve öğretmen onaylayınca</text></g>
+<g><rect x="20" y="290" width="370" height="212" rx="16" fill="#FFFFFF" stroke="#C9D3E3" stroke-width="2"/>
+<rect x="20" y="290" width="370" height="8" rx="4" fill="#7A5BD6"/>
+<text x="40" y="328" font-size="19" font-weight="800" fill="#0E2551">Yazma geri bildirimi</text>
+<circle cx="98" cy="398" r="46" fill="none" stroke="#7A5BD6" stroke-width="5" opacity=".35"/>
+<circle cx="98" cy="352" r="13" fill="#7A5BD6"/><text x="98" y="357" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+<circle cx="144" cy="398" r="13" fill="#7A5BD6"/><text x="144" y="403" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+<circle cx="98" cy="444" r="13" fill="#7A5BD6"/><text x="98" y="449" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+<circle cx="52" cy="398" r="13" fill="#7A5BD6"/><text x="52" y="403" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">4</text>
+<circle r="7" fill="#0E2551"><animateMotion dur="4.2s" repeatCount="indefinite" path="M98,352 A46,46 0 1,1 97.99,352"/></circle>
+<text x="170" y="360" font-size="15" fill="#0E2551"><tspan font-weight="800" fill="#7A5BD6">1</tspan>  Öğrenci taslak yazar</text>
+<text x="170" y="386" font-size="15" fill="#0E2551"><tspan font-weight="800" fill="#7A5BD6">2</tspan>  YZ rubriğe göre not düşer</text>
+<text x="170" y="412" font-size="15" fill="#0E2551"><tspan font-weight="800" fill="#7A5BD6">3</tspan>  Öğrenci düzeltir</text>
+<text x="170" y="438" font-size="15" fill="#0E2551"><tspan font-weight="800" fill="#7A5BD6">4</tspan>  Yeni taslak</text>
+<rect x="36" y="466" width="338" height="26" rx="8" fill="#E3F4EA"/>
+<text x="205" y="484" font-size="14" font-weight="700" fill="#2E9E5B" text-anchor="middle">Dur: rubrik karşılanınca; notu öğretmen verir</text></g>
+<g><rect x="410" y="290" width="370" height="212" rx="16" fill="#FFFFFF" stroke="#C9D3E3" stroke-width="2"/>
+<rect x="410" y="290" width="370" height="8" rx="4" fill="#2E9E5B"/>
+<text x="430" y="328" font-size="19" font-weight="800" fill="#0E2551">Bilimsel keşif</text>
+<circle cx="488" cy="398" r="46" fill="none" stroke="#2E9E5B" stroke-width="5" opacity=".35"/>
+<circle cx="488" cy="352" r="13" fill="#2E9E5B"/><text x="488" y="357" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+<circle cx="534" cy="398" r="13" fill="#2E9E5B"/><text x="534" y="403" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+<circle cx="488" cy="444" r="13" fill="#2E9E5B"/><text x="488" y="449" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+<circle cx="442" cy="398" r="13" fill="#2E9E5B"/><text x="442" y="403" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">4</text>
+<circle r="7" fill="#0E2551"><animateMotion dur="4.8s" repeatCount="indefinite" path="M488,352 A46,46 0 1,1 487.99,352"/></circle>
+<text x="560" y="360" font-size="15" fill="#0E2551"><tspan font-weight="800" fill="#2E9E5B">1</tspan>  Hipotez kur</text>
+<text x="560" y="386" font-size="15" fill="#0E2551"><tspan font-weight="800" fill="#2E9E5B">2</tspan>  Deneyi tasarla, çalıştır</text>
+<text x="560" y="412" font-size="15" fill="#0E2551"><tspan font-weight="800" fill="#2E9E5B">3</tspan>  Sonucu analiz et</text>
+<text x="560" y="438" font-size="15" fill="#0E2551"><tspan font-weight="800" fill="#2E9E5B">4</tspan>  Yeni hipotez</text>
+<rect x="426" y="466" width="338" height="26" rx="8" fill="#E3F4EA"/>
+<text x="595" y="484" font-size="14" font-weight="700" fill="#2E9E5B" text-anchor="middle">Dur: sonuç bulununca ya da bütçe bitince</text></g>
+</svg>

@@ -1,0 +1,69 @@
+/* Matematik Dijital Akademi marka katmanı.
+   Motorun stillerinden SONRA yüklenir; yalnız renk, logo ve süs ekler, yerleşimi değiştirmez.
+   Logo renkleri: + kırmızı, − sarı, × mavi, ÷ pembe; zemin gece moru; vurgu neon mor. */
+:root {
+  --marka-gece: #0E0820;
+  --marka-mor: #7C3AED;
+  --marka-neon: #A855F7;
+  --marka-kirmizi: #EF3B57;
+  --marka-sari: #F5C518;
+  --marka-mavi: #1E9BF0;
+  --marka-pembe: #D946EF;
+  --vurgu-koyu: #6D28D9;
+  --dort-renk: linear-gradient(90deg, var(--marka-kirmizi) 0 25%, var(--marka-sari) 25% 50%, var(--marka-mavi) 50% 75%, var(--marka-pembe) 75% 100%);
+}
+a { color: var(--vurgu-koyu); }
+body.tahta { background: #07040F; }
+
+/* Tüm slaytlar: üst etiket mor, sol şerit dört renk */
+.slayt .etiket { color: var(--vurgu-koyu); }
+.slayt::before { background: linear-gradient(180deg, var(--marka-kirmizi) 0 25%, var(--marka-sari) 25% 50%, var(--marka-mavi) 50% 75%, var(--marka-pembe) 75% 100%) !important; }
+
+/* Kapak ve kapanış: neon gece zemini + logo */
+.tur-kapak, .tur-kapanis {
+  background:
+    radial-gradient(900px 600px at 88% 50%, rgba(168, 85, 247, .38), transparent 60%),
+    radial-gradient(600px 400px at 10% 110%, rgba(30, 155, 240, .22), transparent 60%),
+    var(--marka-gece) !important;
+  color: #fff;
+}
+.tur-kapak::after, .tur-kapanis::after {
+  content: '';
+  position: absolute;
+  right: 90px;
+  top: 50%;
+  width: 380px;
+  height: 380px;
+  transform: translateY(-50%);
+  background: url('../gorsel/logo.png') center / contain no-repeat;
+  filter: drop-shadow(0 0 40px rgba(168, 85, 247, .55));
+}
+.tur-kapak .kapak-ic { max-width: 1020px; }
+.tur-kapak .etiket { color: #C4B5FD; }
+.kapak-alt { color: #E9E3FF; }
+.kapak-sure { color: #B9AEDB; }
+.tur-kapanis .etiket { color: #C4B5FD; }
+.tur-kapanis .baslik { color: #fff !important; }
+.tur-kapanis .govde, .tur-kapanis .kapanis-listesi { color: #fff; max-width: 960px; }
+.tur-kapanis .sonraki { color: var(--marka-sari); }
+.tur-kapak .alt-bilgi, .tur-kapanis .alt-bilgi { color: #B9AEDB; }
+
+/* Aşama girişi: mor geçiş, numara neon */
+.tur-bolum { background: linear-gradient(120deg, #F3EEFF, #fff 65%) !important; }
+.bolum-no { color: var(--marka-mor); text-shadow: 0 10px 40px rgba(124, 58, 237, .25); }
+.bolum-baslik { color: var(--marka-gece); }
+
+/* Gündem kartları sırayla dört işlem rengi */
+.gundem-seridi li { background: #F6F3FF; }
+.gundem-seridi li:nth-child(4n+1) { border-top-color: var(--marka-kirmizi); }
+.gundem-seridi li:nth-child(4n+2) { border-top-color: var(--marka-sari); }
+.gundem-seridi li:nth-child(4n+3) { border-top-color: var(--marka-mavi); }
+.gundem-seridi li:nth-child(4n+4) { border-top-color: var(--marka-pembe); }
+.gundem-seridi b { color: var(--marka-mor); }
+
+/* Tablo başlığı ve ilerleme */
+.slayt th { background: var(--marka-gece); }
+.alt-bilgi .ilerleme i { background: var(--dort-renk); }
+
+/* Telefon görünümleri: üst çubukta küçük logo */
+.tel-ust { border-bottom: 3px solid transparent; border-image: var(--dort-renk) 1; }

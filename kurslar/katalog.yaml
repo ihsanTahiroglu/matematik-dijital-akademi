@@ -1,0 +1,7 @@
+# Sitede listelenen kurslar. Yeni kurs eklemek için klasörünü açıp buraya satır ekleyin.
+# Sıra = portal ve ders merkezindeki sıra.
+kurslar:
+  - id: marifet-yz
+    klasor: marifet-yz
+  - id: marifet-m15
+    klasor: marifet-m15

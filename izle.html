@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Ders izleme · Matematik Dijital Akademi</title>
+  <link rel="stylesheet" href="stil/temel.css">
+  <link rel="stylesheet" href="stil/tahta.css">
+  <link rel="stylesheet" href="stil/etkinlik.css">
+  <link rel="stylesheet" href="stil/marka.css">
+  <link rel="stylesheet" href="stil/izle.css">
+  <link rel="icon" type="image/png" href="gorsel/favicon.png">
+</head>
+<body class="izle">
+  <header class="izle-ust">
+    <img src="gorsel/logo-192.png" alt="" width="44" height="44">
+    <div class="izle-baslik">
+      <small id="kurs-adi">Matematik Dijital Akademi</small>
+      <b id="ders-adi">Ders izleme</b>
+    </div>
+    <span id="baglanti-rozeti" class="rozet orta">Bağlanıyor…</span>
+  </header>
+  <main class="izle-govde">
+    <section class="izle-ekran" aria-label="Tahtadaki slayt (canlı)">
+      <div id="sahne" class="sahne izle-sahne"><div id="tuval" class="tuval"><p class="yukleniyor">Yükleniyor…</p></div></div>
+    </section>
+    <aside class="izle-yan" aria-label="Ders durumu">
+      <dl class="izle-bilgi">
+        <div><dt>Durum</dt><dd id="ders-durumu">—</dd></div>
+        <div><dt>Slayt</dt><dd id="slayt-no">—</dd></div>
+        <div><dt>Aşama</dt><dd id="asama-adi">—</dd></div>
+        <div><dt>Geçen süre</dt><dd id="gecen-sure">—</dd></div>
+        <div><dt>Plan</dt><dd id="plan-durumu">—</dd></div>
+        <div><dt>Etkinlik yanıtı</dt><dd id="yanit-sayisi">—</dd></div>
+      </dl>
+      <h2>Aşamalar</h2>
+      <ol id="asama-listesi" class="asama-listesi"></ol>
+      <p class="izle-not">Salt okunur izleme. Bu ekran dersi değiştiremez, yanıt göndermez; katılımcı adları yoktur.</p>
+    </aside>
+  </main>
+  <script src="motor/ucuncu-taraf/qrcode.js"></script>
+  <script type="module" src="motor/gorunum-izle.js"></script>
+</body>
+</html>

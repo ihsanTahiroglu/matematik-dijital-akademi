@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Akıllı Yaya Geçidi</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#0f172a;color:white;font-family:Arial,sans-serif}
+header {text-align:center;padding:25px;background:#172554}
+header h1 {margin:0 0 10px}
+.container {max-width:1200px;margin:auto;padding:20px}
+.layout {display:grid;grid-template-columns:2fr 1fr;gap:20px}
+.panel {background:#1e293b;padding:20px;border-radius:18px;
+  border:1px solid #334155;min-width:0}
+.camera {position:relative;overflow:hidden;border-radius:12px;background:#020617}
+video {display:block;width:100%;transform:scaleX(-1)}
+canvas {position:absolute;width:100%;height:100%;top:0;left:0}
+.traffic {width:150px;margin:20px auto;padding:20px;border-radius:30px;
+  background:#020617;border:4px solid #475569}
+.light {width:100px;height:100px;margin:12px auto;border-radius:50%}
+.red {background:#450a0a}.green {background:#052e16}
+.red.active {background:#ff3333;box-shadow:0 0 35px #ff3333}
+.green.active {background:#22ff77;box-shadow:0 0 35px #22ff77}
+#countdown {text-align:center;font-size:65px;font-weight:bold;margin:15px 0}
+#status {font-size:23px;font-weight:bold;text-align:center;padding:15px;
+  background:#334155;border-radius:12px}
+button {border:0;border-radius:10px;padding:15px 22px;margin:6px;
+  font-size:16px;font-weight:bold;color:white;background:#2563eb;cursor:pointer}
+button:disabled {opacity:.5;cursor:default}.stop {background:#b91c1c}
+.controls {text-align:center;margin:15px 0}.info {line-height:1.8;color:#cbd5e1}
+#gesture {color:#67e8f9}
+#progress {height:9px;width:0%;background:#22c55e;border-radius:10px}
+.progress-bg {background:#334155;border-radius:10px;margin-top:15px}
+footer {text-align:center;padding:25px;color:#94a3b8;font-size:14px}
+@media(max-width:750px){.layout{grid-template-columns:1fr}header h1{font-size:23px}}
+</style>
+</head>
+<body>
+<header><h1>AI AKILLI YAYA GEÇİDİ</h1>
+<p>Yapay Zekâ Destekli Erişilebilirlik Projesi</p></header>
+<div class="container">
+<div id="status" role="status">Sistem başlatılmayı bekliyor</div>
+<div class="controls">
+<button id="start">Kamerayı Başlat</button>
+<button id="stop" class="stop" disabled>Kamerayı Kapat</button>
+</div>
+<div class="layout">
+<div class="panel"><h2>Canlı Yapay Zekâ Analizi</h2>
+<div class="camera"><video id="video" autoplay muted playsinline></video>
+<canvas id="canvas"></canvas></div>
+<div class="progress-bg"><div id="progress"></div></div>
+<p>Algılanan hareket: <strong id="gesture">Bekleniyor</strong></p>
+<p>Güven skoru: <strong id="confidence">-</strong></p>
+<p class="info">Kameraya açık avucunuzu gösterip yarım saniye sabit tutun.</p>
+</div>
+<div class="panel"><h2 style="text-align:center">Yaya Geçidi Simülasyonu</h2>
+<div class="traffic"><div id="red" class="light red active"></div>
+<div id="green" class="light green"></div></div>
+<div id="countdown">--</div><p id="trafficText" style="text-align:center">BEKLEYİN</p>
+</div></div>
+<div class="panel info" style="margin-top:20px">
+<strong>Sistem nasıl çalışır?</strong>
+<p>Açık avuç algılanır; sesli talep bildirimi yapılır. Beş saniye sonra
+30 saniyelik sanal geçiş başlar. Ardından kırmızı ışığa dönülür.</p>
+<strong>Yalnızca eğitim amaçlı simülasyondur. Gerçek trafik kontrolünde kullanılmaz.</strong>
+</div></div>
+<footer>Yapay Zekâ ve Bilgisayarlı Görü | Eğitim Projesi</footer>
+<script type="module">
+const $ = id => document.getElementById(id);
+const video = $("video"), canvas = $("canvas"), ctx = canvas.getContext("2d");
+const start = $("start"), stop = $("stop"), status = $("status");
+const countdown = $("countdown"), progress = $("progress");
+let recognizer = null, stream = null, running = false, animationId = null;
+let state = "idle", deadline = 0, palmStart = null, ready = true;
+let lastVideoTime = -1;
+const connections = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],
+  [5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],
+  [13,17],[17,18],[18,19],[19,20],[0,17]];
+function speak(text) {
+  if (!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = "tr-TR"; speech.rate = 0.95;
+  const voice = speechSynthesis.getVoices().find(v => v.lang.startsWith("tr"));
+  if (voice) speech.voice = voice;
+  speechSynthesis.speak(speech);
+}
+function setLights(isGreen) {
+  $("red").classList.toggle("active", !isGreen);
+  $("green").classList.toggle("active", isGreen);
+  $("trafficText").textContent = isGreen ? "SANAL GEÇİŞ AKTİF" : "BEKLEYİN";
+}
+async function loadModel() {
+  status.textContent = "Yapay zekâ modeli yükleniyor...";
+  const CDN = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21";
+  const {FilesetResolver, GestureRecognizer} = await import(CDN + "/vision_bundle.mjs");
+  const vision = await FilesetResolver.forVisionTasks(CDN + "/wasm");
+  const model = "https://storage.googleapis.com/mediapipe-models/" +
+    "gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task";
+  recognizer = await GestureRecognizer.createFromOptions(vision, {
+    baseOptions:{modelAssetPath:model,delegate:"CPU"},
+    runningMode:"VIDEO",numHands:2
+  });
+}
+function drawHand(points) {
+  ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 3;
+  for (const [a,b] of connections) {
+    ctx.beginPath();
+    ctx.moveTo((1-points[a].x)*canvas.width, points[a].y*canvas.height);
+    ctx.lineTo((1-points[b].x)*canvas.width, points[b].y*canvas.height);
+    ctx.stroke();
+  }
+  ctx.fillStyle = "#22ff88";
+  for (const p of points) {
+    ctx.beginPath();
+    ctx.arc((1-p.x)*canvas.width,p.y*canvas.height,5,0,Math.PI*2);ctx.fill();
+  }
+}
+function requestCrossing() {
+  if (state !== "idle") return;
+  state = "waiting"; ready = false; deadline = performance.now() + 5000;
+  setLights(false);
+  status.textContent = "Talebiniz alındı. Lütfen bekleyin.";
+  speak("Talebiniz alınmıştır. Simülasyonda birazdan yeşil ışık yanacak.");
+}
+function updateTraffic(now) {
+  if (state === "idle") return;
+  countdown.textContent = Math.max(0,Math.ceil((deadline-now)/1000));
+  if (now < deadline) return;
+  if (state === "waiting") {
+    state = "crossing"; deadline = now + 30000; setLights(true);
+    countdown.textContent = "30";
+    status.textContent = "Simülasyon: Yeşil ışık aktif";
+    speak("Simülasyonda yeşil ışık yandı. Geçiş süresi otuz saniye.");
+  } else {
+    state = "idle"; setLights(false); countdown.textContent = "--";
+    status.textContent = "Geçiş süresi tamamlandı. Yeni talep bekleniyor.";
+    speak("Simülasyonda geçiş süresi tamamlandı.");
+  }
+}
+function analyze() {
+  if (!running) return;
+  const now = performance.now();
+  updateTraffic(now);
+  try {
+    if (video.readyState >= 2 && video.currentTime !== lastVideoTime) {
+      lastVideoTime = video.currentTime;
+      canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      const result = recognizer.recognizeForVideo(video,now);
+      for (const hand of result.landmarks || []) drawHand(hand);
+      let openPalm = false, best = null;
+      for (const list of result.gestures || []) {
+        const g = list[0]; if (!g) continue;
+        if (!best || g.score > best.score) best = g;
+        if (g.categoryName === "Open_Palm" && g.score >= 0.5) openPalm = true;
+      }
+      $("gesture").textContent = openPalm ? "Açık avuç" :
+        best ? best.categoryName : "El algılanmadı";
+      $("confidence").textContent = best ? "%"+(best.score*100).toFixed(1) : "-";
+      if (!openPalm) {
+        palmStart = null; ready = true; progress.style.width = "0%";
+      } else if (ready && state === "idle") {
+        if (palmStart === null) palmStart = now;
+        const elapsed = now-palmStart;
+        progress.style.width = Math.min(100,elapsed/500*100)+"%";
+        if (elapsed >= 500) {requestCrossing(); palmStart = null;}
+      } else {
+        palmStart = null; ready = false; progress.style.width = "0%";
+      }
+    }
+    animationId = requestAnimationFrame(analyze);
+  } catch(error) {
+    stopCamera(); status.textContent = "Analiz hatası: "+error.message;
+    console.error(error);
+  }
+}
+start.addEventListener("click", async () => {
+  start.disabled = true;
+  try {
+    if (!recognizer) await loadModel();
+    status.textContent = "Kamera açılıyor...";
+    if (!navigator.mediaDevices?.getUserMedia)
+      throw new Error("Kamera için HTTPS bağlantısı gereklidir.");
+    stream = await navigator.mediaDevices.getUserMedia({
+      video:{facingMode:"user",width:{ideal:640},height:{ideal:480}},audio:false
+    });
+    video.srcObject = stream; await video.play();
+    running = true; lastVideoTime = -1; stop.disabled = false;
+    status.textContent = "Sistem hazır. Açık avucunuzu gösterin.";
+    speak("Sistem hazır."); analyze();
+  } catch(error) {
+    stopCamera(); status.textContent = "Başlatma hatası: "+error.message;
+    console.error(error);
+  }
+});
+function stopCamera() {
+  running = false;
+  if (animationId !== null) cancelAnimationFrame(animationId);
+  if (stream) {stream.getTracks().forEach(track => track.stop());stream = null;}
+  video.srcObject = null; ctx.clearRect(0,0,canvas.width,canvas.height);
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  state = "idle"; palmStart = null; ready = true; lastVideoTime = -1;
+  setLights(false); countdown.textContent = "--";
+  $("gesture").textContent = "Bekleniyor"; $("confidence").textContent = "-";
+  progress.style.width = "0%"; status.textContent = "Kamera kapatıldı";
+  start.disabled = false; stop.disabled = true;
+}
+stop.addEventListener("click",stopCamera);
+window.addEventListener("pagehide",stopCamera);
+</script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Test Sayfası – Teachable Machine</title>
+<style>
+  :root { --bg:#f5f7fb; --panel:#fff; --ink:#172033; --muted:#667085; --line:#e2e7f0; --brand:#1f4e8c; --ok:#15803d; --bad:#b42318; color-scheme:light; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0d1320; --panel:#151d2d; --ink:#e7ecf5; --muted:#94a0b6; --line:#283349; --brand:#5b9bf0; --ok:#4ade80; --bad:#f87171; color-scheme:dark; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+  main { max-width: 880px; margin: 0 auto; padding: 24px 16px 60px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  p { margin: 0 0 12px; }
+  a { color: var(--brand); }
+  .kart { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin:16px 0; }
+  label { font-weight:600; font-size:.9rem; display:block; margin-bottom:6px; }
+  input[type=url] { width:100%; font:inherit; padding:10px 12px; border-radius:9px; border:1px solid var(--line); background:var(--bg); color:var(--ink); }
+  .satir { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  button, .btn { font:inherit; font-weight:600; font-size:.9rem; padding:9px 14px; border-radius:9px; border:1px solid var(--line); background:var(--panel); color:var(--ink); cursor:pointer; }
+  button.birincil { background:var(--brand); border-color:var(--brand); color:#fff; }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  .izgara { display:grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap:20px; align-items:start; }
+  #kamera canvas, #onizleme { width:100%; max-width:320px; border-radius:12px; border:1px solid var(--line); background:#000; display:block; }
+  #sonuc { font-size: 2rem; font-weight: 800; margin: 0 0 12px; min-height: 2.4rem; }
+  .cubuk { margin: 8px 0; }
+  .cubuk .ust { display:flex; justify-content:space-between; font-size:.9rem; font-weight:600; }
+  .cubuk .arka { height:14px; background:var(--bg); border:1px solid var(--line); border-radius:99px; overflow:hidden; }
+  .cubuk .on { height:100%; background:var(--brand); width:0; transition:width .15s; }
+  .durum { font-size:.9rem; color:var(--muted); }
+  .durum.hata { color:var(--bad); font-weight:600; }
+  .ipucu { font-size:.85rem; color:var(--muted); }
+  code { background:var(--bg); padding:1px 5px; border-radius:5px; }
+  @media (max-width: 640px) { .izgara { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="../katilimci.html" onclick="if (history.length > 1) { history.back(); return false; }">← Geri dön</a></p>
+  <h1>Teachable Machine – Model Test Sayfası</h1>
+  <p>Teachable Machine’de eğittiğiniz <strong>görüntü</strong> modelini bu sayfada çalıştırın. Bu, “dışa aktarılmış bir modelin başka bir uygulamada kullanılması”nın canlı örneğidir.</p>
+
+  <div class="kart">
+    <label for="url">1) Modelin paylaşılabilir bağlantısı</label>
+    <input id="url" type="url" placeholder="https://teachablemachine.withgoogle.com/models/XXXXXXX/" autocomplete="off">
+    <p class="ipucu" style="margin-top:8px">Teachable Machine → <strong>Export Model</strong> → <strong>Tensorflow.js</strong> → <strong>Upload (shareable link)</strong> → <strong>Upload my model</strong> → çıkan bağlantıyı kopyalayın.</p>
+    <div class="satir">
+      <button class="birincil" id="kameraBtn">2) Modeli yükle ve kamerayı başlat</button>
+      <button id="durdurBtn" disabled>Durdur</button>
+      <label class="btn" for="dosya" style="margin:0">…veya bir fotoğrafla dene</label>
+      <input id="dosya" type="file" accept="image/*" hidden>
+    </div>
+    <p class="durum" id="durum" role="status" aria-live="polite">Model yüklenmedi.</p>
+  </div>
+
+  <div class="kart izgara">
+    <div>
+      <div id="kamera"></div>
+      <img id="onizleme" alt="Test edilen fotoğraf" hidden>
+    </div>
+    <div>
+      <div id="sonuc" aria-live="polite">–</div>
+      <div id="cubuklar"></div>
+    </div>
+  </div>
+
+  <div class="kart ipucu">
+    <strong>Notlar:</strong> Görüntüler yalnızca bu tarayıcıda işlenir, hiçbir yere gönderilmez. Kamera izni için sayfa HTTPS üzerinden (GitHub Pages) açılmalıdır. Bu sayfa yalnızca <em>görüntü</em> projeleriyle çalışır (ses ve poz modelleri farklı kütüphane kullanır). Kütüphaneler: <code>@tensorflow/tfjs@1.3.1</code> ve <code>@teachablemachine/image@0.8.5</code>.
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js"></script>
+<script>
+(function () {
+  var model = null, webcam = null, calisiyor = false, yuklenenUrl = '';
+  var $ = function (id) { return document.getElementById(id); };
+  function durum(m, hata) { var d = $('durum'); d.textContent = m; d.classList.toggle('hata', !!hata); }
+
+  // URL'yi ?model= parametresinden veya önceki oturumdan al
+  try {
+    var q = new URLSearchParams(location.search).get('model');
+    $('url').value = q || localStorage.getItem('marifet:tmurl') || '';
+  } catch (e) {}
+
+  function urlNormal(u) {
+    u = (u || '').trim();
+    if (!/^https:\/\//i.test(u)) throw new Error('Bağlantı https:// ile başlamalı.');
+    u = u.replace(/(model|metadata)\.json$/i, '');
+    if (!/\/$/.test(u)) u += '/';
+    return u;
+  }
+
+  function cubuklariHazirla() {
+    var h = '';
+    for (var i = 0; i < model.getTotalClasses(); i++) {
+      h += '<div class="cubuk"><div class="ust"><span id="ad' + i + '"></span><span id="yz' + i + '">0%</span></div><div class="arka"><div class="on" id="on' + i + '"></div></div></div>';
+    }
+    $('cubuklar').innerHTML = h;
+  }
+
+  function goster(tahminler) {
+    var enIyi = tahminler[0];
+    tahminler.forEach(function (t, i) {
+      if (t.probability > enIyi.probability) enIyi = t;
+      var y = Math.round(t.probability * 100);
+      $('ad' + i).textContent = t.className; $('yz' + i).textContent = y + '%'; $('on' + i).style.width = y + '%';
+    });
+    $('sonuc').textContent = enIyi.className.toLocaleUpperCase('tr') + ' · %' + Math.round(enIyi.probability * 100);
+  }
+
+  async function modeliYukle() {
+    var u = urlNormal($('url').value);
+    if (model && u === yuklenenUrl) return;
+    durum('Model yükleniyor…');
+    model = await tmImage.load(u + 'model.json', u + 'metadata.json');
+    yuklenenUrl = u;
+    try { localStorage.setItem('marifet:tmurl', u); } catch (e) {}
+    cubuklariHazirla();
+    durum('Model yüklendi: ' + model.getTotalClasses() + ' sınıf (' + model.getClassLabels().join(', ') + ').');
+  }
+
+  async function dongu() {
+    if (!calisiyor) return;
+    webcam.update();
+    goster(await model.predict(webcam.canvas));
+    requestAnimationFrame(dongu);
+  }
+
+  $('kameraBtn').addEventListener('click', async function () {
+    try {
+      $('kameraBtn').disabled = true;
+      await modeliYukle();
+      if (!webcam) {
+        durum('Kamera açılıyor… (izin isteğini onaylayın)');
+        webcam = new tmImage.Webcam(320, 320, true);
+        await webcam.setup();
+        $('kamera').innerHTML = ''; $('kamera').appendChild(webcam.canvas);
+      }
+      await webcam.play();
+      $('onizleme').hidden = true; $('kamera').hidden = false;
+      calisiyor = true; $('durdurBtn').disabled = false;
+      durum('Canlı tahmin yapılıyor. Nesneleri kameraya gösterin.');
+      requestAnimationFrame(dongu);
+    } catch (e) {
+      durum('Hata: ' + (e && e.message ? e.message : e) + ' — Bağlantıyı ve kamera iznini kontrol edin.', true);
+    } finally { $('kameraBtn').disabled = false; }
+  });
+
+  $('durdurBtn').addEventListener('click', function () {
+    calisiyor = false; if (webcam) webcam.stop();
+    $('durdurBtn').disabled = true; durum('Durduruldu.');
+  });
+
+  $('dosya').addEventListener('change', async function (e) {
+    var f = e.target.files && e.target.files[0]; if (!f) return;
+    try {
+      await modeliYukle();
+      calisiyor = false; if (webcam) webcam.stop(); $('durdurBtn').disabled = true;
+      var img = $('onizleme');
+      img.onload = async function () { goster(await model.predict(img)); durum('Fotoğraf için tahmin yapıldı.'); };
+      img.src = URL.createObjectURL(f); img.hidden = false; $('kamera').hidden = true;
+    } catch (err) {
+      durum('Hata: ' + (err && err.message ? err.message : err), true);
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Aylık web ziyareti, Ekim 2026: ChatGPT 6,05 milyar, Gemini 2,64 milyar, Claude 1,25 milyar, DeepSeek 0,33 milyar, Copilot 0,08 milyar" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title>Aylık web ziyareti, Ekim 2026 (Similarweb, yaklaşık)</title>
+<style>
+.b{transform-box:fill-box;transform-origin:left center;animation:buyu 1.4s cubic-bezier(.2,.8,.2,1) both}
+.b2{animation-delay:.15s}.b3{animation-delay:.3s}.b4{animation-delay:.45s}.b5{animation-delay:.6s}
+.d{animation:gel .6s ease-out both;animation-delay:1.2s}
+@keyframes buyu{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes gel{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.b,.d{animation:none}}
+</style>
+<rect width="800" height="520" rx="18" fill="#F7F9FC"/>
+<text x="40" y="52" font-size="24" font-weight="800" fill="#0E2551">Aylık web ziyareti (Ekim 2026)</text>
+<text x="40" y="80" font-size="16" fill="#5B6577">milyar ziyaret · yalnızca web sitesi, mobil uygulamalar hariç</text>
+<g font-size="20">
+<text x="40" y="136" font-weight="700" fill="#0E2551">ChatGPT</text><text x="40" y="158" font-size="14" fill="#5B6577">OpenAI</text>
+<rect class="b" x="190" y="118" width="470" height="40" rx="8" fill="#1E9BB0"/>
+<text class="d" x="670" y="145" font-weight="800" fill="#0E2551">6,05</text>
+<text x="40" y="216" font-weight="700" fill="#0E2551">Gemini</text><text x="40" y="238" font-size="14" fill="#5B6577">Google</text>
+<rect class="b b2" x="190" y="198" width="205" height="40" rx="8" fill="#2E9E5B"/>
+<text class="d" x="405" y="225" font-weight="800" fill="#0E2551">2,64</text>
+<text x="40" y="296" font-weight="700" fill="#0E2551">Claude</text><text x="40" y="318" font-size="14" fill="#5B6577">Anthropic</text>
+<rect class="b b3" x="190" y="278" width="97" height="40" rx="8" fill="#E08A1E"/>
+<text class="d" x="297" y="305" font-weight="800" fill="#0E2551">1,25</text>
+<text class="d" x="350" y="305" font-size="15" fill="#2E9E5B" font-weight="700">▲ bir ayda ~%24</text>
+<text x="40" y="376" font-weight="700" fill="#0E2551">DeepSeek</text><text x="40" y="398" font-size="14" fill="#5B6577">DeepSeek</text>
+<rect class="b b4" x="190" y="358" width="26" height="40" rx="6" fill="#7A5BD6"/>
+<text class="d" x="226" y="385" font-weight="800" fill="#0E2551">0,33</text>
+<text x="40" y="456" font-weight="700" fill="#0E2551">Copilot</text><text x="40" y="478" font-size="14" fill="#5B6577">Microsoft</text>
+<rect class="b b5" x="190" y="438" width="7" height="40" rx="3" fill="#5B6577"/>
+<text class="d" x="207" y="465" font-weight="800" fill="#0E2551">0,08</text>
+</g>
+<text x="760" y="505" font-size="13" fill="#5B6577" text-anchor="end">Kaynak: Similarweb (Ekim 2026), tahmini değerler</text>
+</svg>

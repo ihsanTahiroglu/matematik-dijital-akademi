@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Bir döngünün beş parçası: hedef, üret, kontrol ölçütü, düzelt, durma koşulu; örnek olarak deyim testi hazırlama" font-family="'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<title>Döngünün 5 parçası (örnek: deyim testi)</title>
+<defs>
+<marker id="p1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B6577"/></marker>
+<marker id="p2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7A5BD6"/></marker>
+</defs>
+<rect width="800" height="520" rx="18" fill="#F7F9FC"/>
+<text x="30" y="46" font-size="24" font-weight="800" fill="#0E2551">Bir döngünün 5 parçası</text>
+<text x="30" y="74" font-size="16" fill="#5B6577">Örnek: 6. sınıf için 5 soruluk deyim testi hazırlamak</text>
+
+<!-- Kartlar -->
+<g font-size="14" fill="#0E2551" text-anchor="middle">
+<rect x="24" y="100" width="132" height="250" rx="14" fill="#FFFFFF" stroke="#C9D3E3" stroke-width="2"/>
+<circle cx="90" cy="134" r="20" fill="#0E2551"/><text x="90" y="140" font-size="17" font-weight="800" fill="#FFFFFF">1</text>
+<text x="90" y="186" font-size="18" font-weight="800">Hedef</text>
+<text x="90" y="230">Ne üretilecek,</text><text x="90" y="250">kimin için?</text>
+<text x="90" y="292" fill="#5B6577">6. sınıf,</text><text x="90" y="312" fill="#5B6577">5 deyim sorusu</text>
+
+<rect x="178" y="100" width="132" height="250" rx="14" fill="#FFFFFF" stroke="#C9D3E3" stroke-width="2"/>
+<circle cx="244" cy="134" r="20" fill="#1E9BB0"/><text x="244" y="140" font-size="17" font-weight="800" fill="#FFFFFF">2</text>
+<text x="244" y="186" font-size="18" font-weight="800">Üret</text>
+<text x="244" y="230">YZ taslağı</text><text x="244" y="250">yazar</text>
+<text x="244" y="292" fill="#5B6577">Sorular ve</text><text x="244" y="312" fill="#5B6577">şıklar</text>
+
+<rect x="332" y="100" width="132" height="250" rx="14" fill="#FFFFFF" stroke="#C9D3E3" stroke-width="2"/>
+<circle cx="398" cy="134" r="20" fill="#E08A1E"/><text x="398" y="140" font-size="17" font-weight="800" fill="#FFFFFF">3</text>
+<text x="398" y="178" font-size="18" font-weight="800">Kontrol</text><text x="398" y="200" font-size="18" font-weight="800">ölçütü</text>
+<text x="398" y="230">Neye göre</text><text x="398" y="250">“iyi”?</text>
+<text x="398" y="292" fill="#5B6577">Tek doğru cevap,</text><text x="398" y="312" fill="#5B6577">mantıklı çeldirici</text><text x="398" y="332" fill="#5B6577">(1–4 puan)</text>
+
+<rect x="486" y="100" width="132" height="250" rx="14" fill="#FFFFFF" stroke="#C9D3E3" stroke-width="2"/>
+<circle cx="552" cy="134" r="20" fill="#7A5BD6"/><text x="552" y="140" font-size="17" font-weight="800" fill="#FFFFFF">4</text>
+<text x="552" y="186" font-size="18" font-weight="800">Düzelt</text>
+<text x="552" y="230">Ölçütü</text><text x="552" y="250">geçemeyeni</text>
+<text x="552" y="292" fill="#5B6577">4 almayan</text><text x="552" y="312" fill="#5B6577">soru yeniden</text><text x="552" y="332" fill="#5B6577">yazılır</text>
+
+<rect x="640" y="100" width="136" height="250" rx="14" fill="#FFFFFF" stroke="#C9D3E3" stroke-width="2"/>
+<circle cx="708" cy="134" r="20" fill="#2E9E5B"/><text x="708" y="140" font-size="17" font-weight="800" fill="#FFFFFF">5</text>
+<text x="708" y="178" font-size="18" font-weight="800">Durma</text><text x="708" y="200" font-size="18" font-weight="800">koşulu</text>
+<text x="708" y="230">Ne zaman</text><text x="708" y="250">biter?</text>
+<text x="708" y="292" fill="#5B6577">Hepsi 4 puan</text><text x="708" y="312" fill="#5B6577">ya da en fazla</text><text x="708" y="332" fill="#5B6577">3 tur</text>
+</g>
+<line x1="34" y1="270" x2="766" y2="270" stroke="#E6EBF3" stroke-width="2"/>
+
+<!-- Oklar -->
+<g stroke="#5B6577" stroke-width="3"><path d="M157,225 H175" marker-end="url(#p1)"/><path d="M311,225 H329" marker-end="url(#p1)"/><path d="M465,225 H483" marker-end="url(#p1)"/><path d="M619,225 H637" marker-end="url(#p1)"/></g>
+<path d="M552,354 C552,420 244,420 244,358" fill="none" stroke="#7A5BD6" stroke-width="4" stroke-dasharray="10 7" marker-end="url(#p2)">
+<animate attributeName="stroke-dashoffset" from="34" to="0" dur="1s" repeatCount="indefinite"/>
+</path>
+<text x="398" y="432" font-size="15" font-weight="700" fill="#7A5BD6" text-anchor="middle">ölçüt sağlanmadıysa tekrar (2 → 3 → 4)</text>
+
+<!-- Hareketli vurgu: 1 → 2 → 3 → 4 → 2 → 3 → 4 → 5 -->
+<rect y="100" width="132" height="250" rx="14" fill="none" stroke="#0E2551" stroke-width="5">
+<animate attributeName="x" dur="12s" repeatCount="indefinite" calcMode="discrete" values="24;178;332;486;178;332;486;640"/>
+<animate attributeName="width" dur="12s" repeatCount="indefinite" calcMode="discrete" values="132;132;132;132;132;132;132;136"/>
+</rect>
+
+<!-- Uyarı -->
+<rect x="24" y="452" width="752" height="50" rx="12" fill="#FFF4E5" stroke="#E08A1E" stroke-width="2"/>
+<text x="400" y="483" font-size="16" fill="#0E2551" text-anchor="middle"><tspan font-weight="800">Dikkat:</tspan> Ölçüt ve durma koşulu yazılmazsa döngü ya hiç bitmez ya da ilk turda “oldu” der.</text>
+</svg>

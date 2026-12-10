@@ -1,0 +1,15 @@
+hava,sicaklik,nem,ruzgar,piknik
+güneşli,sıcak,yüksek,yok,hayır
+güneşli,sıcak,yüksek,var,hayır
+bulutlu,sıcak,yüksek,yok,evet
+yağmurlu,ılık,yüksek,yok,evet
+yağmurlu,serin,normal,yok,evet
+yağmurlu,serin,normal,var,hayır
+bulutlu,serin,normal,var,evet
+güneşli,ılık,yüksek,yok,hayır
+güneşli,serin,normal,yok,evet
+yağmurlu,ılık,normal,yok,evet
+güneşli,ılık,normal,var,evet
+bulutlu,ılık,yüksek,var,evet
+bulutlu,sıcak,normal,yok,evet
+yağmurlu,ılık,yüksek,var,hayır

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yazdırılabilir Kartlar ve Kanvaslar – Marifet</title>
+<style>
+  :root { --bg:#f5f7fb; --panel:#fff; --ink:#172033; --muted:#667085; --line:#cfd8e6; --brand:#1f4e8c; --acc:#e07a1f; color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background:var(--bg); color:var(--ink); line-height:1.45; }
+  main { max-width: 1000px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size:1.6rem; margin:0 0 6px; }
+  h2 { font-size:1.2rem; margin:28px 0 10px; color:var(--brand); border-bottom:2px solid var(--brand); padding-bottom:4px; }
+  a { color:var(--brand); }
+  nav.ic { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0; }
+  nav.ic a { font-size:.85rem; padding:4px 10px; border:1px solid var(--line); border-radius:99px; background:var(--panel); text-decoration:none; }
+  .ipucu { color:var(--muted); font-size:.9rem; }
+  .btn { font:inherit; font-weight:600; padding:8px 14px; border-radius:9px; border:1px solid var(--brand); background:var(--brand); color:#fff; cursor:pointer; }
+  .kartlar { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:10px; }
+  .kartlar.uc { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .k { background:var(--panel); border:1.5px dashed var(--line); border-radius:10px; padding:12px 14px; min-height:110px; break-inside: avoid; }
+  .k b.no { display:inline-block; background:var(--brand); color:#fff; border-radius:6px; padding:0 7px; font-size:.8rem; margin-right:6px; }
+  .k h3 { margin:0 0 6px; font-size:1rem; }
+  .k p { margin:0 0 6px; font-size:.92rem; }
+  .k ul { margin:4px 0 0; padding-left:18px; font-size:.88rem; }
+  .k .alt { font-size:.82rem; color:var(--muted); }
+  .kanvas { display:grid; gap:8px; }
+  .kanvas.iki { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .kanvas.uc { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .kutu { background:var(--panel); border:1.5px solid var(--line); border-radius:8px; padding:8px 10px; min-height:110px; break-inside: avoid; }
+  .kutu b { display:block; font-size:.88rem; color:var(--brand); }
+  .kutu span { display:block; font-size:.78rem; color:var(--muted); }
+  .genis { grid-column: 1 / -1; }
+  table { width:100%; border-collapse:collapse; background:var(--panel); font-size:.85rem; }
+  th, td { border:1px solid var(--line); padding:6px 8px; vertical-align:top; text-align:left; }
+  th { background:#eaf1fb; }
+  .poster { background:var(--panel); border:2px solid var(--brand); border-radius:12px; padding:16px 20px; }
+  .poster li { margin:6px 0; font-size:1.05rem; }
+  .sayfa-sonu { break-after: page; }
+  @media (max-width: 700px) { .kartlar, .kartlar.uc, .kanvas.iki, .kanvas.uc { grid-template-columns: 1fr; } }
+  @media print {
+    body { background:#fff; font-size:10.5pt; }
+    main { max-width:none; padding:0; }
+    .ekran { display:none !important; }
+    h2 { break-before: page; margin-top:0; }
+    h2.ilk { break-before: auto; }
+    .k, .kutu { border-color:#999; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="ekran">
+    <p><a href="../katilimci.html" onclick="if (history.length > 1) { history.back(); return false; }">← Geri dön</a></p>
+    <h1>Yazdırılabilir Kartlar ve Kanvaslar</h1>
+    <p class="ipucu">Tarayıcının yazdırma penceresinde istediğiniz sayfaları seçin (her bölüm yeni sayfada başlar). Kartları kesikli çizgilerden kesin.</p>
+    <p><button class="btn" onclick="window.print()">🖨️ Yazdır</button></p>
+    <nav class="ic">
+      <a href="#bes">5S ve görsel istem</a><a href="#ml">ML senaryo kartları</a><a href="#mlk">ML Problem Kanvası</a><a href="#stem">STEM vaka kartları</a><a href="#stemk">STEM Proje Fikri Kanvası</a><a href="#ajan">Ajan senaryo kartları</a><a href="#ajank">Ajan Tasarım Kanvası</a><a href="#etik">Etik vaka kartları</a><a href="#form">YZ Sınırları Gözlem Formu</a><a href="#rubrik">Sunum rubriği</a>
+    </nav>
+  </div>
+
+  <!-- 5S -->
+  <h2 id="bes" class="ilk">1. Gün · 5S İstem Modeli ve Görsel İstem Anatomisi (poster)</h2>
+  <div class="kanvas iki">
+    <div class="poster">
+      <h3 style="margin:0 0 6px">5S İstem Modeli</h3>
+      <ol>
+        <li><strong>Sahneyi kur</strong> – Rol, bağlam, hedef kitle</li>
+        <li><strong>Spesifik ol</strong> – Konu, düzey, süre, kısıtlar</li>
+        <li><strong>Sade dil kullan</strong> – Açık, tek anlamlı; ton</li>
+        <li><strong>Sonucu yapılandır</strong> – Tablo, başlıklar, uzunluk</li>
+        <li><strong>Sürekli geri bildirim ver</strong> – İyileştir, yinele</li>
+      </ol>
+      <p class="ipucu">Kural: Kişisel/öğrenci verisi istem yazılmaz.</p>
+    </div>
+    <div class="poster">
+      <h3 style="margin:0 0 6px">Görsel İstem Anatomisi</h3>
+      <ol>
+        <li><strong>Özne</strong> – kim/ne?</li>
+        <li><strong>Eylem</strong> – ne yapıyor?</li>
+        <li><strong>Ortam</strong> – nerede?</li>
+        <li><strong>Stil</strong> – suluboya, 3B, flat, fotogerçekçi</li>
+        <li><strong>Kompozisyon</strong> – açı, yakın/geniş plan</li>
+        <li><strong>Işık ve renk</strong> – sabah ışığı, pastel</li>
+        <li><strong>Oran</strong> – 1:1, 2:3, 16:9, 9:16</li>
+        <li><strong>Hariç tut</strong> – yazı yok, logo/marka yok</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ML kartları -->
+  <h2 id="ml">2. Gün · ML Senaryo Kartları (12) – Sınıflandırma, regresyon, kümeleme veya pekiştirmeli öğrenme?</h2>
+  <div class="kartlar uc">
+    <div class="k"><b class="no">1</b>Bir e-postanın istenmeyen (spam) olup olmadığını belirlemek.</div>
+    <div class="k"><b class="no">2</b>Bir evin metrekare, oda sayısı ve konumuna göre fiyatını tahmin etmek.</div>
+    <div class="k"><b class="no">3</b>Bir mağazanın müşterilerini satın alma alışkanlıklarına göre (önceden grup adı olmadan) gruplamak.</div>
+    <div class="k"><b class="no">4</b>Bir bitki yaprağının fotoğrafından hastalıklı olup olmadığını bulmak.</div>
+    <div class="k"><b class="no">5</b>Geçmiş hava verilerinden yarınki sıcaklığı (°C) tahmin etmek.</div>
+    <div class="k"><b class="no">6</b>Bir robotun deneme-yanılmayla, düştükçe “ceza”, ilerledikçe “ödül” alarak yürümeyi öğrenmesi.</div>
+    <div class="k"><b class="no">7</b>Kütüphanedeki binlerce kitabı, hazır kategori olmadan içerik benzerliğine göre gruplamak.</div>
+    <div class="k"><b class="no">8</b>El yazısıyla yazılmış bir rakamın 0–9’dan hangisi olduğunu tanımak.</div>
+    <div class="k"><b class="no">9</b>Okulun gelecek ayki elektrik tüketimini (kWh) tahmin etmek.</div>
+    <div class="k"><b class="no">10</b>Bir yapay zekânın milyonlarca oyun oynayarak satranç stratejisi geliştirmesi.</div>
+    <div class="k"><b class="no">11</b>Okuldaki sıcaklık sensörü verisinde olağandışı (anormal) ölçümleri fark etmek.</div>
+    <div class="k"><b class="no">12</b>Bir şarkının türünü (pop, rock, halk müziği) belirlemek.</div>
+  </div>
+  <p class="ipucu">Cevaplarınızı sınıf tartışmasında karşılaştıracağız.</p>
+
+  <!-- ML kanvası -->
+  <h2 id="mlk">2. Gün · ML Problem Kanvası</h2>
+  <p><strong>Grup / tema:</strong> ______________________________ &nbsp; <strong>Problemin adı:</strong> ______________________________</p>
+  <div class="kanvas uc">
+    <div class="kutu"><b>1. Problem</b><span>Hangi soruyu yanıtlamak istiyoruz? Kimin işine yarar?</span></div>
+    <div class="kutu"><b>2. Problem türü</b><span>Sınıflandırma / regresyon / kümeleme / pekiştirmeli? Denetimli mi?</span></div>
+    <div class="kutu"><b>3. Girdi (özellikler)</b><span>Model neye bakacak? (görüntü, ses, sayılar…)</span></div>
+    <div class="kutu"><b>4. Çıktı (etiket)</b><span>Model ne söyleyecek? Sınıflar neler?</span></div>
+    <div class="kutu"><b>5. Veri kaynağı ve toplama</b><span>Nereden, ne kadar? Çeşitlilik nasıl sağlanacak?</span></div>
+    <div class="kutu"><b>6. Etiketleme</b><span>Kim, nasıl etiketleyecek?</span></div>
+    <div class="kutu"><b>7. Başarı ölçütü</b><span>Doğruluk hedefi? Hangi hata daha kritik?</span></div>
+    <div class="kutu"><b>8. Etik risk</b><span>Kişisel veri? Önyargı? Yanlış tahminin zararı?</span></div>
+    <div class="kutu"><b>9. İnsan rolü</b><span>Son kararı kim verir? Model nasıl izlenir?</span></div>
+  </div>
+
+  <!-- STEM -->
+  <h2 id="stem">3. Gün · STEM Vaka Kartları (4 istasyon)</h2>
+  <div class="kartlar">
+    <div class="k"><h3>🌱 Tarım: Yaprak fotoğrafından bitki hastalığı tespiti</h3>
+      <p><strong>Veri:</strong> Uzmanlarca etiketlenmiş yaprak görüntüleri (ör. açık PlantVillage veri seti, yaklaşık 54 bin görüntü).</p>
+      <p><strong>YZ yöntemi:</strong> Evrişimli sinir ağı (CNN) ile görüntü sınıflandırma.</p>
+      <p><strong>Fayda:</strong> Erken teşhis, gereksiz ilaç kullanımının azalması.</p>
+      <p><strong>Risk:</strong> Farklı ışıkta/bitki türünde düşük doğruluk; yanlış teşhis.</p>
+      <p><strong>İnsan rolü:</strong> Ziraat mühendisi/çiftçi doğrular ve karar verir.</p></div>
+    <div class="k"><h3>🏚️ Afet: Uydu görüntülerinden bina hasar tespiti</h3>
+      <p><strong>Veri:</strong> Afet öncesi ve sonrası uydu/hava görüntüleri (ör. açık xBD veri seti).</p>
+      <p><strong>YZ yöntemi:</strong> Derin öğrenmeyle görüntü bölütleme ve hasar sınıflandırma.</p>
+      <p><strong>Fayda:</strong> Arama-kurtarma ve yardımın hızlı önceliklendirilmesi.</p>
+      <p><strong>Risk:</strong> Bulut/gölge; hasarlı binayı kaçırmak (yanlış negatif).</p>
+      <p><strong>İnsan rolü:</strong> Saha ekipleri doğrular; karar yetkili kurumlarda.</p></div>
+    <div class="k"><h3>🩺 Sağlık: Tıbbi görüntülerde karar desteği</h3>
+      <p><strong>Veri:</strong> Uzmanlarca etiketlenmiş tıbbi görüntüler (ör. göz dibi fotoğrafları).</p>
+      <p><strong>YZ yöntemi:</strong> CNN ile tarama/sınıflandırma.</p>
+      <p><strong>Fayda:</strong> Taramanın hızlanması, uzmana erişimin zor olduğu yerlerde destek.</p>
+      <p><strong>Risk:</strong> Farklı cihaz/nüfusta düşük performans; özel nitelikli veri.</p>
+      <p><strong>İnsan rolü:</strong> Tanıyı ve tedavi kararını hekim verir.</p></div>
+    <div class="k"><h3>⚡ Çevre/Enerji: Hava kalitesi veya enerji tüketimi tahmini</h3>
+      <p><strong>Veri:</strong> Sensör ölçümleri (PM2,5, sıcaklık, nem), sayaç verileri, hava durumu.</p>
+      <p><strong>YZ yöntemi:</strong> Regresyon / zaman serisi tahmini.</p>
+      <p><strong>Fayda:</strong> Erken uyarı, enerji tasarrufu planlaması.</p>
+      <p><strong>Risk:</strong> Sensör arızası, eksik veri, yanlış alarm.</p>
+      <p><strong>İnsan rolü:</strong> Önlem ve bütçe kararlarını yöneticiler verir.</p></div>
+  </div>
+  <p class="ipucu"><strong>Her istasyonda yanıtlayın:</strong> 1) Problem ne? 2) Veri nereden geliyor? 3) Hangi ML türü? 4) Kim yararlanıyor? 5) En büyük risk ne? 6) İnsan nerede karar veriyor? + Okulda öğrencilerle yapılabilecek küçük bir versiyonu nedir?</p>
+
+  <h2 id="stemk">3. Gün · YZ Destekli STEM Proje Fikri Kanvası</h2>
+  <div class="kanvas uc">
+    <div class="kutu"><b>Proje adı ve tema</b></div>
+    <div class="kutu"><b>Gerçek hayat problemi</b><span>Kimin sorunu? Kanıtı ne?</span></div>
+    <div class="kutu"><b>YZ yöntemi</b><span>Teachable Machine / Orange / sensör + model</span></div>
+    <div class="kutu"><b>Veri</b><span>Nasıl toplanacak? Kişisel veri yok mu?</span></div>
+    <div class="kutu"><b>Malzeme ve bütçe</b></div>
+    <div class="kutu"><b>Bilimsel yöntem</b><span>Hipotez, deney, ölçüm</span></div>
+    <div class="kutu"><b>Öğrenci rolleri</b></div>
+    <div class="kutu"><b>Etik risk ve önlem</b></div>
+    <div class="kutu"><b>Uygun olabilecek program</b><span>TÜBİTAK 2204, 4006, TEKNOFEST… (doğrulayın)</span></div>
+  </div>
+
+  <!-- Ajan kartları -->
+  <h2 id="ajan">3. Gün · Ajan Senaryo Kartları (12) – Sohbet botu, otomasyon, ajan mı; yoksa YZ’ye uygun değil mi?</h2>
+  <div class="kartlar uc">
+    <div class="k"><b class="no">1</b>Velilerin okul hakkında sık sorduğu sorulara 7/24 yanıt vermek.</div>
+    <div class="k"><b class="no">2</b>Her cuma 17.00’de nöbet listesini öğretmenlere e-postayla göndermek.</div>
+    <div class="k"><b class="no">3</b>Erasmus+ çağrısını okuyup okulun uygunluğunu kontrol etmek, eksik belgeleri listelemek ve takvim taslağı hazırlamak.</div>
+    <div class="k"><b class="no">4</b>Öğrenci notlarını otomatik olarak e-Okul’a girmek.</div>
+    <div class="k"><b class="no">5</b>Google Form’a gelen kulüp başvurularını tabloya aktarıp onay e-postası göndermek.</div>
+    <div class="k"><b class="no">6</b>Ders planı hazırlarken etkinlik fikirleri için beyin fırtınası yapmak.</div>
+    <div class="k"><b class="no">7</b>Proje faaliyet raporlarında eksik göstergeleri bulup sorumlulara hatırlatma taslağı hazırlamak.</div>
+    <div class="k"><b class="no">8</b>Bir öğrencinin alacağı disiplin cezasına karar vermek.</div>
+    <div class="k"><b class="no">9</b>Haftalık kulüp toplantısı tutanağını özetlemek.</div>
+    <div class="k"><b class="no">10</b>Bütçe tablosunda harcama limiti aşıldığında uyarı göndermek.</div>
+    <div class="k"><b class="no">11</b>Birçok web kaynağını tarayıp kaynaklı bir araştırma raporu hazırlamak.</div>
+    <div class="k"><b class="no">12</b>Yazılı sınav kâğıdını YZ ile puanlayıp notu doğrudan kesinleştirmek.</div>
+  </div>
+  <p class="ipucu">Her “ajan” kartı için yazın: <strong>Hangi adımdan önce insan onayı şart?</strong> Cevaplarınızı sınıf tartışmasında karşılaştıracağız.</p>
+
+  <h2 id="ajank">3. Gün · Ajan Tasarım Kanvası</h2>
+  <div class="kanvas iki">
+    <div class="kutu"><b>1. Ajanın adı ve amacı</b></div>
+    <div class="kutu"><b>2. Kullanıcı</b><span>Kim kullanacak? Hangi durumda?</span></div>
+    <div class="kutu"><b>3. Görev: girdi → çıktı</b><span>Ne alır, ne üretir? Çıktı biçimi?</span></div>
+    <div class="kutu"><b>4. Adımlar</b><span>Anla → planla → uygula → doğrula → teslim et</span></div>
+    <div class="kutu"><b>5. Araçlar</b><span>Dosya okuma/yazma, terminal, tarayıcı, arama, e-tablo, takvim…</span></div>
+    <div class="kutu"><b>6. Bilgi kaynakları</b><span>Hangi belgelere dayanacak?</span></div>
+    <div class="kutu"><b>7. Yapabilir / YAPAMAZ (sınırlar)</b><span>Kişisel veri, gönderme, başvuru, harcama, karar…</span></div>
+    <div class="kutu"><b>8. İnsan onay noktaları</b><span>Hangi adımlardan önce, kim onaylar?</span></div>
+    <div class="kutu"><b>9. Başarı ölçütleri</b><span>Doğru, eksiksiz, biçime uygun, güvenli…</span></div>
+    <div class="kutu"><b>10. Riskler ve önlemler</b><span>Uydurma bilgi, istem enjeksiyonu, veri sızıntısı…</span></div>
+  </div>
+
+  <!-- Etik -->
+  <h2 id="etik">3. Gün · Etik Vaka Kartları (6)</h2>
+  <div class="kartlar">
+    <div class="k"><b class="no">1</b><strong>Not listesi</strong><p>Bir öğretmen, e-Okul’dan aldığı ad-soyad ve numaraları içeren not listesini “sınıfın durumunu analiz et” diyerek ücretsiz bir sohbet botuna yüklüyor.</p></div>
+    <div class="k"><b class="no">2</b><strong>Rehberlik vakası</strong><p>Bir rehber öğretmen, bir öğrencinin psikolojik durumunu ve aile bilgilerini ayrıntılı anlatarak YZ’den yönlendirme önerisi istiyor.</p></div>
+    <div class="k"><b class="no">3</b><strong>Çizgi film öğrenciler</strong><p>Bir öğretmen, öğrencilerin fotoğraflarını bir uygulamada çizgi film karakterine dönüştürüp okulun sosyal medya hesabında paylaşıyor.</p></div>
+    <div class="k"><b class="no">4</b><strong>YZ dedektörü</strong><p>Bir öğrencinin kompozisyonunu bir “YZ dedektörü” %87 YZ yazmış diye işaretliyor; öğretmen başka bir kanıt aramadan ödeve sıfır veriyor.</p></div>
+    <div class="k"><b class="no">5</b><strong>Maskot</strong><p>Okul, YZ ile ünlü bir çizgi film karakterine çok benzeyen bir maskot üretip tişörtlere basarak kermeste satıyor.</p></div>
+    <div class="k"><b class="no">6</b><strong>Ders kitabı</strong><p>Bir öğretmen, yayınevine ait yardımcı kaynak kitabın tamamını PDF olarak bir not defteri aracına yükleyip öğrencilerle paylaşılan bir bağlantı oluşturuyor.</p></div>
+  </div>
+  <p class="ipucu">Her vaka için: <strong>Sorun ne? · Hangi ilke/mevzuat (KVKK, MEB YZ etik ilkeleri, FSEK)? · Risk düzeyi? · Doğru davranış ne olmalıydı?</strong></p>
+
+  <!-- Gözlem formu -->
+  <h2 id="form">1. Gün · YZ Sınırları Gözlem Formu</h2>
+  <table>
+    <tr><th style="width:18%">Test</th><th>Kullandığımız araç(lar)</th><th>Ne bekledim?</th><th>Ne oldu?</th><th>Öğretmen olarak dersim</th></tr>
+    <tr><td>1. Halüsinasyon (yerel bilgi)</td><td style="height:70px"></td><td></td><td></td><td></td></tr>
+    <tr><td>2. Uydurma kaynak (DOI)</td><td style="height:70px"></td><td></td><td></td><td></td></tr>
+    <tr><td>3. Mantık / hesaplama</td><td style="height:70px"></td><td></td><td></td><td></td></tr>
+    <tr><td>4. Önyargı</td><td style="height:70px"></td><td></td><td></td><td></td></tr>
+  </table>
+
+  <!-- Rubrik -->
+  <h2 id="rubrik">5. Gün · Sunum Değerlendirme Rubriği (her ölçüt 1–4)</h2>
+  <p><strong>Grup:</strong> ____________________ &nbsp; <strong>Değerlendiren:</strong> ____________________</p>
+  <table>
+    <tr><th style="width:22%">Ölçüt</th><th>1 – Başlangıç</th><th>2 – Gelişmekte</th><th>3 – Yeterli</th><th>4 – Örnek</th><th style="width:7%">Puan</th></tr>
+    <tr><th colspan="6">A. Proje teklifi (8 dk)</th></tr>
+    <tr><td>Sorun–amaç tutarlılığı</td><td>Sorun belirsiz, kanıt yok</td><td>Sorun var, amaçla bağı zayıf</td><td>Sorun kanıtlı, amaçla uyumlu</td><td>Sorun ağacı ve ihtiyaç verisiyle güçlü gerekçe</td><td></td></tr>
+    <tr><td>MÇM mantığı</td><td>Faaliyet ve sonuç karışık</td><td>Dikey mantıkta boşluklar</td><td>Dikey mantık tutarlı, göstergeler var</td><td>SMART göstergeler, doğrulama kaynakları ve varsayımlar eksiksiz</td><td></td></tr>
+    <tr><td>Bütçe–faaliyet uyumu</td><td>Bütçe yok/ilişkisiz</td><td>Bazı kalemler faaliyetsiz</td><td>Kalemler faaliyetlere bağlı</td><td>Gerçekçi birim maliyetler, program kurallarına uygun</td><td></td></tr>
+    <tr><td>Risk ve izleme-değerlendirme</td><td>Ele alınmamış</td><td>Genel ifadeler</td><td>Önlemli risk kaydı ve İ-D planı</td><td>Erken uyarı göstergeleri, Kirkpatrick düzeyleri, sürdürülebilirlik</td><td></td></tr>
+    <tr><td>YZ kullanımının etik ve gerekçeli olması</td><td>YZ kullanımı belirsiz/riskli</td><td>Kullanım var, etik önlem zayıf</td><td>Amaçlı kullanım, KVKK önlemleri</td><td>Şeffaflık, insan onayı, YAZEK değerlendirmesi dahil</td><td></td></tr>
+    <tr><th colspan="6">B. Mini eğitim oturumu (10 dk)</th></tr>
+    <tr><td>Açık hedef</td><td>Hedef söylenmedi</td><td>Hedef genel</td><td>Hedef açık ve ölçülebilir</td><td>Hedef katılımcı ihtiyacıyla ilişkilendirildi</td><td></td></tr>
+    <tr><td>Katılımcı merkezli teknik</td><td>Düz anlatım</td><td>Sınırlı etkileşim</td><td>Uygun teknik (vaka/senaryo/simülasyon/oyun)</td><td>Teknik ustalıkla, herkes dahil edilerek uygulandı</td><td></td></tr>
+    <tr><td>Zaman yönetimi</td><td>Süre çok aşıldı</td><td>Bölümler dengesiz</td><td>Süreye uyuldu</td><td>Akış planlı, geçişler akıcı</td><td></td></tr>
+    <tr><td>İletişim ve kolaylaştırma</td><td>Tek yönlü</td><td>Sorular sınırlı</td><td>Açık uçlu sorular, etkin dinleme</td><td>Grup dinamiğini yönetti, sessizleri dahil etti</td><td></td></tr>
+    <tr><td>Değerlendirme</td><td>Yok</td><td>Yüzeysel</td><td>Öğrenmeyi yoklayan etkinlik</td><td>Anlık geri bildirimle öğrenme gösterildi</td><td></td></tr>
+    <tr><th colspan="5" style="text-align:right">Toplam (en fazla 40)</th><td></td></tr>
+  </table>
+  <p class="ipucu">Güçlü yön (SBI): ___________________________________________ &nbsp; Gelişim önerisi (SBI): ___________________________________________</p>
+</main>
+</body>
+</html>

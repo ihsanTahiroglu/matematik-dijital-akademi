@@ -1,0 +1,114 @@
+# Kurs tanımı. Motor bu dosyayı okur; ders dosyaları dersler/ altındadır.
+# Dersler MARİFET eğitmen sitesinden scripts/marifet-aktar.mjs ile aktarıldı (M1–M6).
+id: marifet-yz
+ad: "Yapay Zekâ Eğitici Eğitimi · M1–M6"
+kisa_ad: "MARİFET · YZ"
+grup: "MARİFET Projesi"
+aciklama: "Politika belgesinden YZ ajanlarına: okuryazarlık, prompt mühendisliği, üretken YZ, makine öğrenmesi, derin öğrenme ve insan denetimli ajanlar. 20 ders, her biri tahta + eğitmen telefonu + katılımcı ekranı."
+# Kurum logosu bilerek yok: izin belgesi olmadan logo eklenmez (CLAUDE.md → Yasaklar).
+kurum: ""
+tema:
+  ana: "#1B0F3A"
+  vurgu: "#7C3AED"
+  ikincil: "#F5C518"
+dersler:
+  - id: 01-politika-belgesi-ve-eylem-plani
+    dosya: dersler/01-politika-belgesi-ve-eylem-plani.md
+    sure: 50
+    baslik: "Politika Belgesi ve Eylem Planı"
+    modul: "M1 · Politika Belgesi"
+  - id: 02-politika-belgesinden-okul-eylem-planina
+    dosya: dersler/02-politika-belgesinden-okul-eylem-planina.md
+    sure: 45
+    baslik: "Politika belgesinden okul eylem planına"
+    modul: "M1 · Politika Belgesi"
+  - id: 03-yz-okuryazarligi-ve-arac-secimi
+    dosya: dersler/03-yz-okuryazarligi-ve-arac-secimi.md
+    sure: 45
+    baslik: "YZ okuryazarlığı ve araç seçimi"
+    modul: "M2 · YZ Okuryazarlığı ve Prompt"
+  - id: 04-prompt-muhendisligi
+    dosya: dersler/04-prompt-muhendisligi.md
+    sure: 50
+    baslik: "Prompt mühendisliği"
+    modul: "M2 · YZ Okuryazarlığı ve Prompt"
+  - id: 05-gorsel-uretimi-afis-infografik-kavram-ka
+    dosya: dersler/05-gorsel-uretimi-afis-infografik-kavram-ka.md
+    sure: 45
+    baslik: "Görsel üretimi: afiş, infografik, kavram kartı"
+    modul: "M3 · Üretken YZ"
+  - id: 06-video-animasyon-ses-ve-portfolyo
+    dosya: dersler/06-video-animasyon-ses-ve-portfolyo.md
+    sure: 45
+    baslik: "Video, animasyon, ses ve portfolyo"
+    modul: "M3 · Üretken YZ"
+  - id: 07-ml-ye-temel-giris-ve-html-ders-sayfasi
+    dosya: dersler/07-ml-ye-temel-giris-ve-html-ders-sayfasi.md
+    sure: 50
+    baslik: "ML’ye temel giriş ve HTML ders sayfası"
+    modul: "M4 · Makine Öğrenmesi"
+  - id: 08-teachable-machine-model-egitimi
+    dosya: dersler/08-teachable-machine-model-egitimi.md
+    sure: 50
+    baslik: "Teachable Machine: model eğitimi"
+    modul: "M4 · Makine Öğrenmesi"
+  - id: 09-teachable-machine-test-ve-disa-aktarim
+    dosya: dersler/09-teachable-machine-test-ve-disa-aktarim.md
+    sure: 50
+    baslik: "Teachable Machine: test ve dışa aktarım"
+    modul: "M4 · Makine Öğrenmesi"
+  - id: 10-spyder-projesi-1-kurulum-ve-el-tanima
+    dosya: dersler/10-spyder-projesi-1-kurulum-ve-el-tanima.md
+    sure: 55
+    baslik: "Spyder projesi 1: kurulum ve el tanıma"
+    modul: "M4 · Makine Öğrenmesi"
+  - id: 11-spyder-projesi-2-yaya-gecidi-ve-paint-v2
+    dosya: dersler/11-spyder-projesi-2-yaya-gecidi-ve-paint-v2.md
+    sure: 35
+    baslik: "Spyder projesi 2: yaya geçidi ve Paint V2"
+    modul: "M4 · Makine Öğrenmesi"
+  - id: 12-spyder-projesi-3-yuz-piyano-prova-kabini
+    dosya: dersler/12-spyder-projesi-3-yuz-piyano-prova-kabini.md
+    sure: 45
+    baslik: "Spyder projesi 3: yüz, piyano, prova kabini"
+    modul: "M4 · Makine Öğrenmesi"
+  - id: 13-orange-ile-veri-gorsellestirme
+    dosya: dersler/13-orange-ile-veri-gorsellestirme.md
+    sure: 50
+    baslik: "Orange ile veri görselleştirme"
+    modul: "M4 · Makine Öğrenmesi"
+  - id: 14-orange-ile-karar-agaci
+    dosya: dersler/14-orange-ile-karar-agaci.md
+    sure: 50
+    baslik: "Orange ile karar ağacı"
+    modul: "M4 · Makine Öğrenmesi"
+  - id: 15-yapay-sinir-aglarinin-temel-yapisi
+    dosya: dersler/15-yapay-sinir-aglarinin-temel-yapisi.md
+    sure: 50
+    baslik: "Yapay sinir ağlarının temel yapısı"
+    modul: "M5 · Derin Öğrenme"
+  - id: 16-derin-ogrenme-ve-stem-cozum-ornekleri
+    dosya: dersler/16-derin-ogrenme-ve-stem-cozum-ornekleri.md
+    sure: 50
+    baslik: "Derin öğrenme ve STEM çözüm örnekleri"
+    modul: "M5 · Derin Öğrenme"
+  - id: 17-ajan-sohbet-botu-ve-otomasyon-ayrimi
+    dosya: dersler/17-ajan-sohbet-botu-ve-otomasyon-ayrimi.md
+    sure: 50
+    baslik: "Ajan, sohbet botu ve otomasyon ayrımı"
+    modul: "M6 · YZ Ajanları"
+  - id: 18-gorev-tanimlama-arac-kullanimi-insan-ona
+    dosya: dersler/18-gorev-tanimlama-arac-kullanimi-insan-ona.md
+    sure: 50
+    baslik: "Görev tanımlama, araç kullanımı, insan onayı"
+    modul: "M6 · YZ Ajanları"
+  - id: 19-basit-ajan-uygulamasi
+    dosya: dersler/19-basit-ajan-uygulamasi.md
+    sure: 50
+    baslik: "Basit ajan uygulaması"
+    modul: "M6 · YZ Ajanları"
+  - id: 20-cikti-dogrulama-ve-test
+    dosya: dersler/20-cikti-dogrulama-ve-test.md
+    sure: 50
+    baslik: "Çıktı doğrulama ve test"
+    modul: "M6 · YZ Ajanları"

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makine Öğrenmesi Ders Sayfam</title>
+<meta name="description" content="Makine öğrenmesine giriş: örnekten öğrenme, problem türleri, mini test ve Teachable Machine modelim.">
+<!--
+  ÖRNEK SAYFA (MARİFET kursu): Antigravity ile üretilebilecek bir HTML ders sayfasının örneğidir.
+  - Tek dosyadır; GitHub deposunun köküne "index.html" adıyla yüklenir.
+  - Teachable Machine modelinizi kullanmak için: TM → Export Model → Tensorflow.js → Download my model
+    → zip'i açın, içindeki model.json, metadata.json, weights.bin dosyalarını "model" klasörüne koyun.
+  - Kişisel veri (öğrenci adı, fotoğrafı) eklemeyin: GitHub Pages sayfaları herkese açıktır.
+-->
+<style>
+  :root { --bg:#F4F6FA; --kart:#fff; --yazi:#14213D; --soluk:#55657E; --cizgi:#DCE2EC; --ana:#0E8FA2; --koyu:#0E2551; --sari:#F2B705; --iyi:#15803D; --kotu:#B42318; color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0B1324; --kart:#131D33; --yazi:#E7ECF5; --soluk:#9AA7BE; --cizgi:#26324B; --ana:#3CC3D6; --koyu:#0A1730; --iyi:#4ADE80; --kotu:#F87171; color-scheme: dark; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--yazi); line-height: 1.6; }
+  header { background: var(--koyu); color: #fff; padding: 48px 16px 40px; }
+  header .ic, main { max-width: 900px; margin: 0 auto; }
+  header small { color: var(--sari); font-weight: 700; letter-spacing: .12em; }
+  header h1 { margin: 6px 0 8px; font-size: clamp(1.7rem, 5vw, 2.6rem); line-height: 1.15; }
+  header p { margin: 0; color: #C9D3E3; max-width: 640px; }
+  main { padding: 8px 16px 64px; }
+  section { margin-top: 36px; }
+  h2 { font-size: 1.35rem; margin: 0 0 12px; }
+  .kartlar { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .kart { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 14px; padding: 18px; }
+  .kart b { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+  .kart .soru { display: inline-block; background: var(--ana); color: #fff; font-weight: 700; border-radius: 99px; padding: 2px 12px; font-size: .85rem; margin-bottom: 8px; }
+  .karsi { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 600px) { .karsi { grid-template-columns: 1fr; } }
+  .test .secenek { display: block; width: 100%; text-align: left; font: inherit; padding: 10px 14px; margin: 6px 0; border-radius: 10px; border: 1px solid var(--cizgi); background: var(--bg); color: var(--yazi); cursor: pointer; }
+  .test .secenek.dogru { border-color: var(--iyi); color: var(--iyi); font-weight: 700; }
+  .test .secenek.yanlis { border-color: var(--kotu); color: var(--kotu); }
+  .geri { min-height: 1.6em; font-weight: 600; }
+  .model video, .model canvas { width: 100%; max-width: 320px; border-radius: 12px; background: #000; display: block; }
+  .model .izgara { display: grid; grid-template-columns: minmax(0, 320px) 1fr; gap: 18px; align-items: start; }
+  @media (max-width: 640px) { .model .izgara { grid-template-columns: 1fr; } }
+  button.ana { font: inherit; font-weight: 700; padding: 10px 18px; border-radius: 10px; border: 0; background: var(--ana); color: #fff; cursor: pointer; }
+  input[type=url] { width: 100%; font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--cizgi); background: var(--bg); color: var(--yazi); margin: 8px 0; }
+  #sonuc { font-size: 1.8rem; font-weight: 800; margin: 0 0 8px; } #sonuc .sayi { font-size: 4.5rem; line-height: 1; color: var(--ana); vertical-align: middle; } #sonuc small { font-size: 1rem; font-weight: 600; opacity: .7; }
+  .cubuk { margin: 6px 0; } .cubuk .arka { height: 12px; border-radius: 99px; background: var(--bg); border: 1px solid var(--cizgi); overflow: hidden; } .cubuk .on { height: 100%; width: 0; background: var(--ana); transition: width .15s; }
+  .not { color: var(--soluk); font-size: .9rem; }
+  footer { text-align: center; color: var(--soluk); font-size: .85rem; padding: 24px 16px; border-top: 1px solid var(--cizgi); }
+</style>
+</head>
+<body>
+<header><div class="ic">
+  <small>MAKİNE ÖĞRENMESİ</small>
+  <h1>Makine Nasıl Öğrenir?</h1>
+  <p>Kural yazmak yerine örnek göstermek: makine öğrenmesinin temel fikri, problem türleri ve kendi eğittiğim yapay zekâ modeli.</p>
+</div></header>
+<main>
+  <section>
+    <h2>Kural mı, örnek mi?</h2>
+    <div class="karsi">
+      <div class="kart"><b>Geleneksel programlama</b>İnsan kuralı yazar: “Parlaksa metaldir.” Parlak bir plastik ambalaj gelince kural bozulur.</div>
+      <div class="kart"><b>Makine öğrenmesi</b>Modele yüzlerce etiketli atık fotoğrafı gösterilir; kuralı model örneklerden kendisi çıkarır.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Dört soru, dört problem türü</h2>
+    <div class="kartlar">
+      <div class="kart"><span class="soru">Hangisi?</span><b>Sınıflandırma</b>Bu e-posta spam mı? Bu atık plastik mi, kâğıt mı?</div>
+      <div class="kart"><span class="soru">Kaç?</span><b>Regresyon</b>Yarın hava kaç derece olacak? Okul bu ay kaç kWh elektrik harcar?</div>
+      <div class="kart"><span class="soru">Kimler benzer?</span><b>Kümeleme</b>Benzer kitaplar okuyan okurları gruplamak; grupların adı baştan belli değildir.</div>
+      <div class="kart"><span class="soru">Nasıl sadeleşir?</span><b>Boyut azaltma</b>Çok sütunlu veriyi az sütuna indirir: Çiçeğin 4 ölçüsünü tek grafikte görmek.</div>
+    </div>
+  </section>
+
+  <section class="test">
+    <h2>Mini test</h2>
+    <div class="kart" id="test"></div>
+  </section>
+
+  <section class="model">
+    <h2>Modelim: Parmak Sayacı</h2>
+    <div class="kart">
+      <p>Teachable Machine’de eğittiğim görüntü modeli bu sayfada çalışıyor: Elde kaç parmak açık olduğunu (0–5) tahmin eder. Kamerayı açıp parmaklarınızla bir sayı gösterin.</p>
+      <label for="url" class="not">Model bağlantısı (boş bırakılırsa bu depodaki <code>model/</code> klasörü kullanılır)</label>
+      <input id="url" type="url" placeholder="https://teachablemachine.withgoogle.com/models/XXXXXXX/">
+      <button class="ana" id="basla">Modeli yükle ve kamerayı aç</button>
+      <p class="not" id="durum"></p>
+      <div class="izgara">
+        <div id="kamera"></div>
+        <div><p id="sonuc"></p><div id="cubuklar"></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>Bu sayfa yapay zekâ desteğiyle hazırlandı ve öğretmen tarafından kontrol edildi.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js"></script>
+<script>
+  /* Mini test: her soruda bir doğru cevap */
+  var SORULAR = [
+    { s: '“Yarın kaç derece olacak?” hangi problem türüdür?', c: ['Sınıflandırma', 'Regresyon', 'Kümeleme'], d: 1 },
+    { s: 'Cevap anahtarıyla, yani etiketli örneklerle öğrenme hangisidir?', c: ['Denetimli öğrenme', 'Denetimsiz öğrenme', 'Pekiştirmeli öğrenme'], d: 0 },
+    { s: 'Model neden eğitimde görmediği verilerle test edilir?', c: ['Daha hızlı çalışsın diye', 'Ezberleyip ezberlemediğini anlamak için', 'Veri az olduğu için'], d: 1 }
+  ];
+  var kutu = document.getElementById('test');
+  SORULAR.forEach(function (q, i) {
+    var d = document.createElement('div');
+    d.innerHTML = '<p><b>' + (i + 1) + '. ' + q.s + '</b></p>';
+    var g = document.createElement('p'); g.className = 'geri';
+    q.c.forEach(function (c, j) {
+      var b = document.createElement('button'); b.className = 'secenek'; b.type = 'button'; b.textContent = c;
+      b.onclick = function () {
+        d.querySelectorAll('.secenek').forEach(function (x) { x.classList.remove('dogru', 'yanlis'); });
+        b.classList.add(j === q.d ? 'dogru' : 'yanlis');
+        g.textContent = j === q.d ? '✓ Doğru!' : '✗ Tekrar deneyin.';
+      };
+      d.appendChild(b);
+    });
+    d.appendChild(g); kutu.appendChild(d);
+  });
+
+  /* Teachable Machine modeli: bağlantı verilirse oradan, verilmezse ./model/ klasöründen yüklenir */
+  var model, webcam, cubuklar = [];
+  document.getElementById('basla').onclick = async function () {
+    var durum = document.getElementById('durum');
+    var u = document.getElementById('url').value.trim() || './model/';
+    if (!/\/$/.test(u)) u += '/';
+    try {
+      durum.textContent = 'Model yükleniyor…';
+      model = await tmImage.load(u + 'model.json', u + 'metadata.json');
+      var siniflar = model.getClassLabels();
+      var kap = document.getElementById('cubuklar'); kap.innerHTML = ''; cubuklar = [];
+      siniflar.forEach(function (ad) {
+        var c = document.createElement('div'); c.className = 'cubuk';
+        c.innerHTML = '<div>' + ad.replace(/</g, '&lt;') + ' <span>0%</span></div><div class="arka"><div class="on"></div></div>';
+        kap.appendChild(c); cubuklar.push(c);
+      });
+      durum.textContent = 'Kamera açılıyor…';
+      webcam = new tmImage.Webcam(320, 320, true);
+      await webcam.setup(); await webcam.play();
+      var k = document.getElementById('kamera'); k.innerHTML = ''; k.appendChild(webcam.canvas);
+      durum.textContent = 'Hazır. Kameraya parmaklarınızla bir sayı gösterin.';
+      window.requestAnimationFrame(dongu);
+    } catch (e) {
+      durum.textContent = 'Model veya kamera açılamadı. Bağlantıyı ya da model klasörünü kontrol edin; kamera izni verin.';
+    }
+  };
+  async function dongu() {
+    webcam.update();
+    var t = await model.predict(webcam.canvas), en = t[0];
+    t.forEach(function (p, i) {
+      if (p.probability > en.probability) en = p;
+      cubuklar[i].querySelector('span').textContent = Math.round(p.probability * 100) + '%';
+      cubuklar[i].querySelector('.on').style.width = (p.probability * 100) + '%';
+    });
+    var ad = String(en.className).trim();
+    document.getElementById('sonuc').innerHTML = /^\d+$/.test(ad)
+      ? 'Gösterilen sayı: <b class="sayi">' + ad + '</b> <small>%' + Math.round(en.probability * 100) + '</small>'
+      : ad.toLocaleLowerCase('tr') === 'boş' ? 'Kameraya elinizi gösterin.' : ad.replace(/</g, '&lt;') + ' <small>%' + Math.round(en.probability * 100) + '</small>';
+    window.requestAnimationFrame(dongu);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matematik Dijital Akademi · İhsan Tahiroğlu</title>
+  <meta name="description" content="İhsan Tahiroğlu'nun eğitici eğitimleri: akıllı tahtada canlı dersler, eğitmen kılavuzu ve katılımcı ekranı.">
+  <meta name="theme-color" content="#0E0820">
+  <link rel="icon" type="image/png" href="gorsel/favicon.png">
+  <link rel="stylesheet" href="stil/portal.css">
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
+  <header class="ust-cubuk">
+    <a class="marka" href="#ana"><img src="gorsel/logo-192.png" alt="" width="40" height="40"><span><b>Matematik Dijital Akademi</b><small id="ust-ad">İhsan Tahiroğlu</small></span></a>
+    <nav aria-label="Bölümler">
+      <a href="#egitimler">Eğitimler</a>
+      <a href="#sunum">Sunum</a>
+      <a href="#materyaller">Materyaller</a>
+      <a href="#hakkimda">Hakkımda</a>
+      <a href="#iletisim">İletişim</a>
+      <a class="dugme-kucuk" href="ders-merkezi.html">Ders Merkezi</a>
+    </nav>
+  </header>
+
+  <main id="icerik">
+    <section id="ana" class="kahraman">
+      <div class="kahraman-yazi">
+        <p class="ust-etiket" id="unvan"></p>
+        <h1 id="ad"></h1>
+        <p class="slogan" id="slogan"></p>
+        <p class="alt-slogan" id="alt-slogan"></p>
+        <ul class="roller" id="roller"></ul>
+        <div class="eylemler">
+          <a class="dugme ana" href="#egitimler">Eğitimleri keşfet</a>
+          <a class="dugme cizgili" href="ders-merkezi.html">Ders Merkezi'ne git</a>
+        </div>
+      </div>
+      <div class="kahraman-gorsel">
+        <div class="portre"><img src="gorsel/ihsan-tahiroglu.jpg" alt="İhsan Tahiroğlu" width="720" height="720"></div>
+        <img class="rozet-logo" src="gorsel/logo-192.png" alt="Matematik Digital Technology logosu" width="140" height="140">
+      </div>
+      <a class="kaydir" href="#bakis" aria-label="Aşağı kaydır">Kaydır ↓</a>
+    </section>
+
+    <section id="bakis" class="bolum bakis" aria-label="Bir bakışta">
+      <ul class="sayaclar" id="sayaclar"></ul>
+    </section>
+
+    <section id="egitimler" class="bolum">
+      <header class="bolum-bas"><span class="no">01</span><h2>Eğitimler</h2><p>Her ders üç ekrandan oluşur: akıllı tahta, eğitmenin telefonu ve katılımcı ekranı. Bir derse tıklayıp tahtada önizleyebilirsiniz.</p></header>
+      <div id="kurs-gruplari"><p class="yukleniyor">Eğitimler yükleniyor…</p></div>
+    </section>
+
+    <section id="sunum" class="bolum">
+      <header class="bolum-bas"><span class="no">02</span><h2>Sunumu buradan izleyin</h2><p>Derslerin tahtada açılan sunumu sayfaya gömülüdür. Bir ders seçin, okla ilerleyin; tam ekran için sunumu yeni sekmede açın.</p></header>
+      <div class="oynatici">
+        <div class="oynatici-ust">
+          <label>Ders <select id="sunum-sec" aria-label="Gösterilecek ders"></select></label>
+          <span id="sunum-sayac" class="sayac-yazi"></span>
+        </div>
+        <div class="oynatici-ekran"><iframe id="sunum-cerceve" title="Ders sunumu önizlemesi" loading="lazy"></iframe></div>
+        <div class="oynatici-alt">
+          <button type="button" class="dugme cizgili" id="sunum-geri" aria-label="Önceki slayt">← Önceki</button>
+          <button type="button" class="dugme ana" id="sunum-ileri" aria-label="Sonraki slayt">Sonraki →</button>
+          <a class="dugme cizgili" id="sunum-yeni" target="_blank" rel="noopener">Tam ekran aç ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="nasil" class="bolum">
+      <header class="bolum-bas"><span class="no">03</span><h2>Derste nasıl çalışır?</h2></header>
+      <ol class="adimlar">
+        <li><b>Tahta</b><span>Sınıf bilgisayarında tahta sayfası açılır; 1600×900 slaytlar ekrana sığar, kumanda ve ok tuşlarıyla ilerler.</span></li>
+        <li><b>Eğitmen telefonu</b><span>Dersi telefondan başlatırsınız: her slaytta amaç, söylenecekler, yapılacaklar ve sorular; büyük İleri/Geri.</span></li>
+        <li><b>Katılımcı ekranı</b><span>Kursiyerler QR kodu okutur; istemleri kopyalar, dosyaları indirir, oylama ve panolara ad vermeden katılır.</span></li>
+        <li><b>İzleme ekranı</b><span>Yönetici, dersin o anki slaytını salt okunur olarak izler; dersi değiştiremez.</span></li>
+      </ol>
+    </section>
+
+    <section id="materyaller" class="bolum">
+      <header class="bolum-bas"><span class="no">04</span><h2>Etkileşimli materyaller</h2><p>Sınıflarım için geliştirdiğim matematik simülatörleri ve oyunları.</p></header>
+      <ul class="materyal-izgara" id="materyaller-liste"></ul>
+    </section>
+
+    <section id="hakkimda" class="bolum">
+      <header class="bolum-bas"><span class="no">05</span><h2>Hakkımda</h2></header>
+      <div class="hakkimda-izgara">
+        <div id="hakkimda-metin"></div>
+        <aside class="oduller"><h3>Ödüller</h3><ul id="oduller"></ul></aside>
+      </div>
+    </section>
+
+    <section id="iletisim" class="bolum">
+      <header class="bolum-bas"><span class="no">06</span><h2>İletişim</h2><p>Eğitim, iş birliği ve materyal talepleri için:</p></header>
+      <ul class="baglantilar" id="baglantilar"></ul>
+    </section>
+  </main>
+
+  <footer class="alt">
+    <span>© <span id="yil"></span> İhsan Tahiroğlu · Matematik Dijital Akademi</span>
+    <span>Resmî bir kurum yayını değildir.</span>
+    <a href="#ana">Başa dön ↑</a>
+  </footer>
+  <script type="module" src="motor/portal.js"></script>
+</body>
+</html>
