@@ -49,8 +49,9 @@ body.giris main { max-width: 760px; margin: 0 auto; padding-bottom: 32px; }
 .giris-ust h1 { margin: 0 0 6px; font-size: 28px; }
 .giris-ust p { margin: 0; color: #C7D3E8; }
 .ders-listesi { list-style: none; padding: 0; margin: 0; }
-.ders-listesi li { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 12px 0; border-top: 1px solid var(--cizgi); }
-.ders-adi { display: flex; flex-direction: column; font-weight: 650; }
+.ders-listesi li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px; align-items: center; padding: 12px 0; border-top: 1px solid var(--cizgi); }
+.ders-adi { display: flex; flex-direction: column; font-weight: 650; min-width: 0; }
+@media (max-width: 600px) { .ders-listesi li { grid-template-columns: 1fr; } }
 .ders-adi small { color: var(--soluk); font-weight: 500; }
 .ders-dugmeleri { display: flex; flex-wrap: wrap; gap: 8px; }
 .uyari { margin: 12px; padding: 12px; background: #FDE2E1; color: var(--kotu); border-radius: 10px; }

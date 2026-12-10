@@ -23,9 +23,11 @@ Bu dosya, bu depoda çalışan her ajanın (ve insanın) uyacağı kurallardır.
 
 ## Marka
 - Logo: `gorsel/logo.png` (şeffaf, daire), `logo-192.png`, `favicon.png`, `logo-neon-kare.jpg`. Portre: `gorsel/ihsan-tahiroglu.jpg`.
-- Renkler (`stil/marka.css`): gece moru `#0E0820`, mor `#7C3AED`, neon `#A855F7`; dört işlem rengi + kırmızı `#EF3B57`,
-  − sarı `#F5C518`, × mavi `#1E9BF0`, ÷ pembe `#D946EF`. Kurs teması `kurs.yaml → tema` (ana `#1B0F3A`, vurgu `#7C3AED`, ikincil `#F5C518`).
+- Tema "Aydınlık Akademik" (K-20): açık zemin `#F6F7FB`, beyaz kartlar, yazı `#1E2140`, mor `#6D28D9`, koyu mor `#4C1D95`, mavi `#1E88E5`.
+  Siyah/koyu zemin KULLANILMAZ. Dört işlem rengi yalnız vurgu (kart kenarı, sayaç, rozet): + kırmızı `#E5364F`, − sarı `#E0A800`,
+  × mavi `#1E88E5`, ÷ pembe `#C026D3`. Kurs teması `kurs.yaml → tema` (ana `#4C1D95`, vurgu `#7C3AED`, ikincil `#F5C518`).
 - `stil/marka.css` motor stillerinden SONRA yüklenir ve yalnız renk/logo/süs ekler; yerleşimi motor CSS'i belirler.
+- Logo kendi siyah dairesiyle bir rozettir; açık zeminde olduğu gibi kullanılır, değiştirilmez.
 - MEB / DÖGM / MARİFET kurum logoları KULLANILMAZ (izin belgesi yok).
 
 ## Yol haritası (sıradaki işler)

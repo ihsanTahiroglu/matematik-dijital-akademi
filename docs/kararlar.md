@@ -84,3 +84,10 @@ Biçim: **K-NN · tarih · karar** → gerekçe → değerlendirilen alternatif 
 
 ### K-21 · 2026-12-11 · Marka katmanı ayrı dosyada
 - **Gerekçe:** `stil/marka.css` motor stillerinden sonra yüklenir: logo (kapak/kapanış), dört işlem rengi şeridi, mor vurgu. Motor CSS'i değişmeden marka değiştirilebilir.
+
+### K-20 · 2026-12-10 · "Aydınlık Akademik" tema: koyu gece moru yerine açık zemin
+- **Gerekçe:** İhsan koyu renkleri ve siyahı istemedi; açık zeminli, canlı renkli, profesyonel akademik profil görünümü istedi. Referans (mehmetsevri.github.io) ve yaygın akademik profil şablonlarının ortak kalıbı: açık gri zemin (#F4–F7), beyaz kartlar, yumuşak gölge, tek ana vurgu rengi, numaralı bölüm başlıkları. Üç örnek (A Aydınlık Akademik, B Canlı Bantlar, C Kareli Defter) gösterildi; İhsan A'yı seçti.
+- **Uygulama:** `stil/portal.css` yeniden yazıldı (zemin `#F6F7FB`, yazı `#1E2140`, mor `#6D28D9`, mor→mavi geçişli ana düğme; dört işlem rengi yalnız kart kenarı, sayaç ve rozette). `stil/marka.css`: kapak/kapanış slaytları açık zemin + mor başlık, tahta çevresi `#E9EBF4`, Ders Merkezi üst bandı açık. `stil/izle.css` açık. Kurs teması `ana` `#1B0F3A` → `#4C1D95` (tel-ust, tablo başlığı, birincil düğme artık siyaha yakın değil, koyu mor).
+- **Mobil düzeltmeler:** "Ders Merkezi" düğmesi tek satır (`white-space: nowrap`, 760 px altında alt başlık gizli); "Nasıl çalışır" kartları 760 px altında tek sütun; ders satırında "Tahtada önizle" başlığın altına iner (M15 başlığı artık sıkışmıyor). Ders Merkezi satırları ızgara: başlık solda, düğmeler sağda; 600 px altında alt alta.
+- **Alternatif:** B (pastel bantlar) daha renkli ama daha az akademik; C (kareli defter) matematik kimliği güçlü ama klasik profilden uzak. Google Fonts (referanstaki Plus Jakarta Sans) reddedildi: K-13 (dış istek yok).
+- **Bedel:** Logo kendi siyah dairesiyle kalıyor (değiştirilmez); açık zeminde rozet olarak duruyor. Akıllı tahtada açık kapak, karanlık sınıfta daha parlak görünür [Tahmin: sahada denenmedi].

@@ -8,7 +8,7 @@ aciklama: "Politika belgesinden YZ ajanlarına: okuryazarlık, prompt mühendisl
 # Kurum logosu bilerek yok: izin belgesi olmadan logo eklenmez (CLAUDE.md → Yasaklar).
 kurum: ""
 tema:
-  ana: "#1B0F3A"
+  ana: "#4C1D95"
   vurgu: "#7C3AED"
   ikincil: "#F5C518"
 dersler:

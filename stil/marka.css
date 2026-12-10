@@ -1,7 +1,13 @@
 /* Matematik Dijital Akademi marka katmanı.
    Motorun stillerinden SONRA yüklenir; yalnız renk, logo ve süs ekler, yerleşimi değiştirmez.
-   Logo renkleri: + kırmızı, − sarı, × mavi, ÷ pembe; zemin gece moru; vurgu neon mor. */
+   Logo renkleri: + kırmızı, − sarı, × mavi, ÷ pembe. "Aydınlık Akademik" tema (K-20): açık zemin, mor vurgu, siyah zemin yok. */
 :root {
+  --ana: #4C1D95;
+  --vurgu: #6D28D9;
+  --ikincil: #E0A800;
+  --zemin: #F6F7FB;
+  --yazi: #1E2140;
+  --soluk: #565B78;
   --marka-gece: #0E0820;
   --marka-mor: #7C3AED;
   --marka-neon: #A855F7;
@@ -13,40 +19,41 @@
   --dort-renk: linear-gradient(90deg, var(--marka-kirmizi) 0 25%, var(--marka-sari) 25% 50%, var(--marka-mavi) 50% 75%, var(--marka-pembe) 75% 100%);
 }
 a { color: var(--vurgu-koyu); }
-body.tahta { background: #07040F; }
+body.tahta { background: #E9EBF4; }
 
 /* Tüm slaytlar: üst etiket mor, sol şerit dört renk */
 .slayt .etiket { color: var(--vurgu-koyu); }
 .slayt::before { background: linear-gradient(180deg, var(--marka-kirmizi) 0 25%, var(--marka-sari) 25% 50%, var(--marka-mavi) 50% 75%, var(--marka-pembe) 75% 100%) !important; }
 
-/* Kapak ve kapanış: neon gece zemini + logo */
+/* Kapak ve kapanış: açık mor-mavi ışıklı zemin + logo rozeti */
 .tur-kapak, .tur-kapanis {
   background:
-    radial-gradient(900px 600px at 88% 50%, rgba(168, 85, 247, .38), transparent 60%),
-    radial-gradient(600px 400px at 10% 110%, rgba(30, 155, 240, .22), transparent 60%),
-    var(--marka-gece) !important;
-  color: #fff;
+    radial-gradient(900px 600px at 88% 50%, rgba(109, 40, 217, .14), transparent 62%),
+    radial-gradient(700px 420px at 5% 110%, rgba(30, 136, 229, .12), transparent 62%),
+    #F8F8FD !important;
+  color: var(--yazi);
 }
 .tur-kapak::after, .tur-kapanis::after {
   content: '';
   position: absolute;
   right: 90px;
   top: 50%;
-  width: 380px;
-  height: 380px;
+  width: 360px;
+  height: 360px;
   transform: translateY(-50%);
+  border-radius: 50%;
   background: url('../gorsel/logo.png') center / contain no-repeat;
-  filter: drop-shadow(0 0 40px rgba(168, 85, 247, .55));
+  box-shadow: 0 30px 60px -24px rgba(76, 29, 149, .45);
 }
 .tur-kapak .kapak-ic { max-width: 1020px; }
-.tur-kapak .etiket { color: #C4B5FD; }
-.kapak-alt { color: #E9E3FF; }
-.kapak-sure { color: #B9AEDB; }
-.tur-kapanis .etiket { color: #C4B5FD; }
-.tur-kapanis .baslik { color: #fff !important; }
-.tur-kapanis .govde, .tur-kapanis .kapanis-listesi { color: #fff; max-width: 960px; }
-.tur-kapanis .sonraki { color: var(--marka-sari); }
-.tur-kapak .alt-bilgi, .tur-kapanis .alt-bilgi { color: #B9AEDB; }
+.tur-kapak .baslik, .kapak-baslik { color: var(--ana) !important; }
+.tur-kapak .etiket, .tur-kapanis .etiket { color: var(--vurgu); }
+.kapak-alt { color: var(--yazi); }
+.kapak-sure { color: var(--soluk); }
+.tur-kapanis .baslik { color: var(--ana) !important; }
+.tur-kapanis .govde, .tur-kapanis .kapanis-listesi { color: var(--yazi); max-width: 960px; }
+.tur-kapanis .sonraki { color: #A87E00; }
+.tur-kapak .alt-bilgi, .tur-kapanis .alt-bilgi { color: var(--soluk); }
 
 /* Aşama girişi: mor geçiş, numara neon */
 .tur-bolum { background: linear-gradient(120deg, #F3EEFF, #fff 65%) !important; }
@@ -62,8 +69,16 @@ body.tahta { background: #07040F; }
 .gundem-seridi b { color: var(--marka-mor); }
 
 /* Tablo başlığı ve ilerleme */
-.slayt th { background: var(--marka-gece); }
+.slayt th { background: var(--ana); }
 .alt-bilgi .ilerleme i { background: var(--dort-renk); }
 
 /* Telefon görünümleri: üst çubukta küçük logo */
 .tel-ust { border-bottom: 3px solid transparent; border-image: var(--dort-renk) 1; }
+
+/* Ders Merkezi ve telefon üst bantları: koyu lacivert yerine açık zemin + mor yazı */
+.giris-ust { background: linear-gradient(120deg, #F1ECFE, #E8F2FD) !important; color: var(--ana) !important; border-bottom: 4px solid transparent; border-image: var(--dort-renk) 1; }
+.giris-ust p { color: var(--soluk) !important; }
+.giris-ust .geri-ana { color: var(--vurgu); text-decoration: none; }
+.kurs-karti { border-top: 4px solid var(--marka-kirmizi); box-shadow: 0 12px 28px -14px rgba(30, 33, 64, .18); }
+.kurs-karti + .kurs-karti { border-top-color: var(--marka-mavi); }
+body.giris .kart { box-shadow: 0 1px 2px rgba(30, 33, 64, .04), 0 12px 28px -14px rgba(30, 33, 64, .18); }

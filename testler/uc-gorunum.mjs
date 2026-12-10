@@ -184,7 +184,12 @@ async function etkinligiOyna(eg, ta, katilimcilar) {
   let beklenen = 0;
   for (let i = 0; i < katilimcilar.length; i++) {
     const k = katilimcilar[i];
-    const deger = YANITLAR[gercekTur][i];
+    let deger = YANITLAR[gercekTur][i];
+    if (gercekTur === 'oylama' || gercekTur === 'yoklama') {
+      // Seçenek sayısı slayta göre değişir (3 ya da 4); sabit yanıtı seçenek sayısına göre kaydır.
+      const secenekSayisi = await k.locator('.yanit-alani [data-yanit][data-deger]').count();
+      deger = deger % secenekSayisi;
+    }
     if (gercekTur === 'oylama' || gercekTur === 'yoklama' || gercekTur === 'olcek') {
       await k.click(`.yanit-alani [data-yanit][data-deger="${deger}"]`);
     } else if (gercekTur === 'kelime') {
